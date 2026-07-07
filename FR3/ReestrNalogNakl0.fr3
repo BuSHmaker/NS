@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" DotMatrixReport="False" EngineOptions.MaxMemSize="10000000" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="2047" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38727,5194615278" ReportOptions.Description.Text="" ReportOptions.LastChange="38735,5208969097" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C65667403B00003546F7002680844617461736574730E00095661726961626C65730E00055374796C650E00">
+  <TfrxReportPage Name="Page1" Orientation="poLandscape" PaperWidth="297" PaperHeight="210" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" GroupIndex="0" Height="196,53556" Left="0" Top="18,89765" Width="1046,92981">
+      <TfrxMemoView Name="Memo1" GroupIndex="0" Left="835,27613" Top="0" Width="200,31509" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Memo.Text="Çàòâåðäæåíî íàêàçîì ÄÏÀ Óêðà¿íè &#13;&#10;â³ä 30.06.2005 ¹244" ParentFont="False"/>
+      <TfrxMemoView Name="Memo2" GroupIndex="0" Left="196,53556" Top="34,01577" Width="517,79561" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Memo.Text="ÐÅªÑÒÐ ÎÒÐÈÌÀÍÈÕ ÒÀ ÂÈÄÀÍÈÕ ÏÎÄÀÒÊÎÂÈÕ ÍÀÊËÀÄÍÈÕ" ParentFont="False"/>
+      <TfrxMemoView Name="Memo3" GroupIndex="0" Left="11,33859" Top="68,03154" Width="154,96073" Height="18,89765" Memo.Text="Íàçâà ïëàòíèêà ïîäàòêó"/>
+      <TfrxMemoView Name="Memo4" GroupIndex="0" Left="173,85838" Top="68,03154" Width="551,81138" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Memo.Text="[FirmName]" ParentFont="False"/>
+      <TfrxMemoView Name="Memo5" GroupIndex="0" Left="11,33859" Top="90,70872" Width="241,88992" Height="18,89765" Memo.Text="²íäèâ³äóàëüíèé ïîäàòêîâèé íîìåð"/>
+      <TfrxMemoView Name="Memo6" GroupIndex="0" Left="253,22851" Top="90,70872" Width="196,53556" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Memo.Text="[CodeNDS]" ParentFont="False"/>
+      <TfrxMemoView Name="Memo7" GroupIndex="0" Left="11,33859" Top="113,3859" Width="241,88992" Height="34,01577" Memo.Text="Ñâ³äîòöòâî ïðî ðåºñòðàö³þ ïëàòíèêà ïîäàòêó íà äîäàíó âàðò³ñòü"/>
+      <TfrxMemoView Name="Memo8" GroupIndex="0" Left="253,22851" Top="113,3859" Width="196,53556" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Memo.Text="[NoSvidNDS]" ParentFont="False"/>
+      <TfrxMemoView Name="Memo9" GroupIndex="0" Left="718,1107" Top="105,82684" Width="120,94496" Height="18,89765" Memo.Text="Ðåºñòð ðîçïî÷àòî"/>
+      <TfrxMemoView Name="Memo10" GroupIndex="0" Left="839,05566" Top="105,82684" Width="185,19697" Height="18,89765" Frame.Typ="8" Memo.Text=""/>
+      <TfrxMemoView Name="Memo11" GroupIndex="0" Left="718,1107" Top="128,50402" Width="120,94496" Height="18,89765" Memo.Text="Ðåºñòð çàê³í÷åíî"/>
+      <TfrxMemoView Name="Memo12" GroupIndex="0" Left="839,05566" Top="128,50402" Width="185,19697" Height="18,89765" Frame.Typ="8" Memo.Text=""/>
+      <TfrxMemoView Name="Memo13" GroupIndex="0" Left="718,1107" Top="151,1812" Width="68,03154" Height="18,89765" Memo.Text="Çáåð³ãàòè"/>
+      <TfrxMemoView Name="Memo14" GroupIndex="0" Left="786,14224" Top="151,1812" Width="238,11039" Height="18,89765" Frame.Typ="8" Memo.Text=""/>
+    </TfrxReportTitle>
+  </TfrxReportPage>
+</TfrxReport>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" Version="3.20" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38727,5146987963" ReportOptions.Description.Text="" ReportOptions.LastChange="40675,7145943634" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C65667403200103546F7003E80008446174617365747301010C3C00000020446174615365743D2266727844424453616C65436F6D70616E792220446174615365744E616D653D2266727844424453616C65436F6D70616E79220000095661726961626C65730100055374796C650100">
+  <TfrxReportPage Name="Page1" Orientation="poLandscape" PaperWidth="297" PaperHeight="210" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="56,69295&#13;&#10;136,06308&#13;&#10;219,21274&#13;&#10;419,52783&#13;&#10;525,35467&#13;&#10;623,62245&#13;&#10;7,55906&#13;&#10;721,89023">
+    <TfrxReportTitle Name="ReportTitle1" Height="64,25201" Left="0" Top="18,89765" Width="1046,92981">
+      <TfrxMemoView Name="Memo1" Left="18,89765" Top="3,77953" Width="536,69326" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[RepTitle]"/>
+      <TfrxMemoView Name="Memo2" Left="18,89765" Top="30,23624" Width="1016,69357" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Производитель(и)  [CompanyNames]"/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" Height="18,89765" Left="0" Top="105,82684" Width="1046,92981">
+      <TfrxMemoView Name="Memo3" Left="7,55906" Top="0" Width="49,13389" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="№"/>
+      <TfrxMemoView Name="Memo4" Left="56,69295" Top="0" Width="79,37013" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="№ Накл."/>
+      <TfrxMemoView Name="Memo5" Left="136,06308" Top="0" Width="83,14966" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="Дата"/>
+      <TfrxMemoView Name="Memo6" Left="219,21274" Top="0" Width="200,31509" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="Покупатель"/>
+      <TfrxMemoView Name="Memo7" Left="419,52783" Top="0" Width="105,82684" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="Сумма"/>
+      <TfrxMemoView Name="Memo8" Left="525,35467" Top="0" Width="98,26778" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="Кол-во"/>
+      <TfrxMemoView Name="Memo9" Left="721,89023" Top="0" Width="325,03958" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="Адрес"/>
+      <TfrxMemoView Name="Memo26" Left="623,62245" Top="0" Width="98,26778" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="Литров"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData2" Height="18,89765" Left="0" Top="253,22851" Width="1046,92981" ColumnWidth="0" ColumnGap="0" DataSet="frxDBDSaleCompany" DataSetName="frxDBDSaleCompany" RowCount="0">
+      <TfrxMemoView Name="Memo28" Left="56,69295" Top="0" Width="79,37013" Height="18,89765" DataField="NaklNo" DataSet="frxDBDSaleCompany" DataSetName="frxDBDSaleCompany" Frame.Typ="15" Text="[frxDBDSaleCompany.&#34;NaklNo&#34;]"/>
+      <TfrxMemoView Name="Memo29" Left="7,55906" Top="0" Width="49,13389" Height="18,89765" Frame.Typ="15" Text="[Line]"/>
+      <TfrxMemoView Name="Memo30" Left="136,06308" Top="0" Width="83,14966" Height="18,89765" DataField="DateNakl" DataSet="frxDBDSaleCompany" DataSetName="frxDBDSaleCompany" Frame.Typ="15" Text="[frxDBDSaleCompany.&#34;DateNakl&#34;]"/>
+      <TfrxMemoView Name="Memo31" Left="219,21274" Top="0" Width="200,31509" Height="18,89765" DataField="Name" DataSet="frxDBDSaleCompany" DataSetName="frxDBDSaleCompany" Frame.Typ="15" Text="[frxDBDSaleCompany.&#34;Name&#34;]"/>
+      <TfrxMemoView Name="Memo32" Left="419,52783" Top="0" Width="105,82684" Height="18,89765" DataField="SummaCompany" DataSet="frxDBDSaleCompany" DataSetName="frxDBDSaleCompany" Frame.Typ="15" HAlign="haRight" Text="[frxDBDSaleCompany.&#34;SummaCompany&#34;]"/>
+      <TfrxMemoView Name="Memo33" Left="525,35467" Top="0" Width="98,26778" Height="18,89765" DataField="Kol" DataSet="frxDBDSaleCompany" DataSetName="frxDBDSaleCompany" Frame.Typ="15" HAlign="haRight" Text="[frxDBDSaleCompany.&#34;Kol&#34;]"/>
+      <TfrxMemoView Name="Memo34" Left="721,89023" Top="0" Width="325,03958" Height="18,89765" DataField="Address" DataSet="frxDBDSaleCompany" DataSetName="frxDBDSaleCompany" Frame.Typ="15" Text="[frxDBDSaleCompany.&#34;Address&#34;]"/>
+      <TfrxMemoView Name="Memo27" Left="623,62245" Top="0" Width="98,26778" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Frame.Typ="15" HAlign="haRight" Text="[frxDBDSaleCompany.&#34;Liters&#34;]"/>
+    </TfrxMasterData>
+    <TfrxGroupHeader Name="GroupHeader1" Height="22,67718" Left="0" Top="185,19697" Width="1046,92981" Condition="&#60;frxDBDSaleCompany.&#34;SotrudName&#34;&#62;">
+      <TfrxMemoView Name="Memo14" Left="7,55906" Top="0" Width="1039,37075" Height="18,89765" DataField="SotrudName" DataSet="frxDBDSaleCompany" DataSetName="frxDBDSaleCompany" Font.Charset="1" Font.Color="4210816" Font.Height="-13" Font.Name="Arial" Font.Style="3" Frame.Typ="15" ParentFont="False" Text="[frxDBDSaleCompany.&#34;SotrudName&#34;]"/>
+      <TfrxMemoView Name="Memo15" Left="419,52783" Top="0" Width="90,70872" Height="18,89765" DataField="KolPoint" DataSet="frxDBDSaleCompany" DataSetName="frxDBDSaleCompany" Font.Charset="1" Font.Color="4210816" Font.Height="-13" Font.Name="Arial" Font.Style="3" ParentFont="False" Text="[frxDBDSaleCompany.&#34;KolPoint&#34;]"/>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" Height="18,89765" Left="0" Top="336,37817" Width="1046,92981">
+      <TfrxMemoView Name="Memo10" Left="419,52783" Top="0" Width="105,82684" Height="18,89765" Font.Charset="1" Font.Color="4210816" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDSaleCompany.&#34;SummaCompany&#34;&#62;,MasterData2)]"/>
+      <TfrxMemoView Name="Memo11" Left="525,35467" Top="0" Width="98,26778" Height="18,89765" Font.Charset="1" Font.Color="4210816" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDSaleCompany.&#34;Kol&#34;&#62;,MasterData2)]"/>
+      <TfrxMemoView Name="Memo12" Left="7,55906" Top="0" Width="411,96877" Height="18,89765" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo13" Left="721,89023" Top="0" Width="325,03958" Height="18,89765" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo35" Left="623,62245" Top="0" Width="98,26778" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="4210816" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDSaleCompany.&#34;Liters&#34;&#62;,MasterData2)]"/>
+    </TfrxGroupFooter>
+    <TfrxGroupHeader Name="GroupHeader2" Height="0" Left="0" Top="230,55133" Width="1046,92981" Condition="&#60;frxDBDSaleCompany.&#34;Name&#34;&#62;"/>
+    <TfrxGroupFooter Name="GroupFooter2" Height="18,89765" Left="0" Top="294,80334" Width="1046,92981">
+      <TfrxMemoView Name="Memo17" Left="7,55906" Top="0" Width="411,96877" Height="18,89765" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo18" Left="419,52783" Top="0" Width="105,82684" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDSaleCompany.&#34;SummaCompany&#34;&#62;,MasterData2)]"/>
+      <TfrxMemoView Name="Memo19" Left="525,35467" Top="0" Width="98,26778" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDSaleCompany.&#34;Kol&#34;&#62;,MasterData2)]"/>
+      <TfrxMemoView Name="Memo20" Left="721,89023" Top="0" Width="325,03958" Height="18,89765" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo16" Left="623,62245" Top="0" Width="98,26778" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDSaleCompany.&#34;Liters&#34;&#62;,MasterData2)]"/>
+    </TfrxGroupFooter>
+    <TfrxReportSummary Name="ReportSummary1" Height="22,67718" Left="0" Top="415,7483" Width="1046,92981">
+      <TfrxMemoView Name="Memo21" Left="7,55906" Top="0" Width="49,13389" Height="18,89765" Frame.Typ="15" HAlign="haRight" Text="[KolPointSummary]"/>
+      <TfrxMemoView Name="Memo22" Left="56,69295" Top="0" Width="362,83488" Height="18,89765" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo23" Left="419,52783" Top="0" Width="105,82684" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDSaleCompany.&#34;SummaCompany&#34;&#62;,MasterData2)]"/>
+      <TfrxMemoView Name="Memo24" Left="525,35467" Top="0" Width="98,26778" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDSaleCompany.&#34;Kol&#34;&#62;,MasterData2)]"/>
+      <TfrxMemoView Name="Memo25" Left="721,89023" Top="0" Width="325,03958" Height="18,89765" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo36" Left="623,62245" Top="0" Width="98,26778" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDSaleCompany.&#34;Liters&#34;&#62;,MasterData2)]"/>
+    </TfrxReportSummary>
+  </TfrxReportPage>
+</TfrxReport>

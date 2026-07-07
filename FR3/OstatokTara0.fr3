@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" DotMatrixReport="False" EngineOptions.MaxMemSize="10000000" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="2047" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38727,5132395602" ReportOptions.Description.Text="" ReportOptions.LastChange="38729,710653831" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C65667403080103546F700318010844617461736574730E010744617461536574071E666D4F737461746F6B546172612E66727844424F737461746F6B546172610B446174615365744E616D65061066727844424F737461746F6B546172610000095661726961626C65730E00055374796C650E00">
+  <TfrxReportPage Name="Page1" PaperWidth="209,973333333333" PaperHeight="296,968333333333" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" GroupIndex="0" Height="22,67718" Left="0" Top="18,89765" Width="718,009912533333">
+      <TfrxMemoView Name="Memo1" GroupIndex="0" Left="15,11812" Top="0" Width="544,25232" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Memo.Text="Остаток [SkladName]" ParentFont="False"/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" GroupIndex="0" Height="18,89765" Left="0" Top="64,25201" Width="718,009912533333">
+      <TfrxMemoView Name="Memo2" GroupIndex="0" Left="7,55906" Top="0" Width="196,53556" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Наименование" ParentFont="False"/>
+      <TfrxMemoView Name="Memo3" GroupIndex="0" Left="204,09462" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Кол-во" ParentFont="False"/>
+      <TfrxMemoView Name="Memo4" GroupIndex="0" Left="279,68522" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Цена" ParentFont="False"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData1" GroupIndex="0" Height="18,89765" Left="0" Top="143,62214" Width="718,009912533333" ColumnWidth="0" ColumnGap="0" DataSet="frxDBOstatokTara" DataSetName="frxDBOstatokTara" RowCount="0">
+      <TfrxMemoView Name="Memo5" GroupIndex="0" Left="7,55906" Top="0" Width="196,53556" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Memo.Text="[frxDBOstatokTara.&#34;NameTara&#34;]" ParentFont="False"/>
+      <TfrxMemoView Name="Memo6" GroupIndex="0" Left="204,09462" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" HAlign="haRight" Memo.Text="[frxDBOstatokTara.&#34;Kol&#34;]" ParentFont="False"/>
+      <TfrxMemoView Name="Memo7" GroupIndex="0" Left="279,68522" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" HAlign="haRight" Memo.Text="[frxDBOstatokTara.&#34;Price&#34;]" ParentFont="False"/>
+    </TfrxMasterData>
+    <TfrxReportSummary Name="ReportSummary1" GroupIndex="0" Height="18,89765" Left="0" Top="222,99227" Width="718,009912533333">
+      <TfrxMemoView Name="Memo8" GroupIndex="0" Left="7,55906" Top="0" Width="196,53556" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Memo.Text="Итого" ParentFont="False"/>
+      <TfrxSysMemoView Name="SysMemo1" GroupIndex="0" Left="204,09462" Top="0" Width="151,1812" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" Memo.Text="[SUM(&#60;frxDBOstatokTara.&#34;Kol&#34;&#62;*&#60;frxDBOstatokTara.&#34;Price&#34;&#62;,MasterData1)]" ParentFont="False"/>
+    </TfrxReportSummary>
+  </TfrxReportPage>
+</TfrxReport>

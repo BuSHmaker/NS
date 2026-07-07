@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type='text/xsl' href='_UpgradeReport_Files/UpgradeReport.xslt'?><UpgradeLog>
+<Properties><Property Name="Solution" Value="PrintCheck">
+</Property><Property Name="Файл решения" Value="D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\PrintCheck.sln">
+</Property><Property Name="Файл параметров пользователя" Value="D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\PrintCheck.suo">
+</Property><Property Name="Date" Value="19 августа 2023 г.">
+</Property><Property Name="Time" Value="13:13">
+</Property></Properties><Event ErrorLevel="0" Project="" Source="PrintCheck.sln" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\PrintCheck.sln">
+</Event><Event ErrorLevel="0" Project="" Source="PrintCheck.suo" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\PrintCheck.suo">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="PrintCheck.csproj" Description="Успешно создана резервная копия файла проекта: D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\PrintCheck.csproj">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="PrintCheck.csproj.user" Description="Резервная копия проекта успешно создана как D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\PrintCheck.csproj.user">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="Config.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\Config.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmInputDatePeriod.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmInputDatePeriod.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmInputDatePeriod.Designer.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmInputDatePeriod.Designer.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmInputDecValue.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmInputDecValue.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmInputDecValue.Designer.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmInputDecValue.Designer.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmMain.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmMain.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmMain.Designer.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmMain.Designer.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmNaklR.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmNaklR.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmNaklR.Designer.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmNaklR.Designer.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmNaklRRet.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmNaklRRet.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmNaklRRet.Designer.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmNaklRRet.Designer.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmServerSettings.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmServerSettings.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmServerSettings.designer.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmServerSettings.designer.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="Program.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\Program.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="Properties\AssemblyInfo.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\Properties\AssemblyInfo.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="Properties\Resources.Designer.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\Properties\Resources.Designer.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="Properties\Settings.Designer.cs" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\Properties\Settings.Designer.cs">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="app.config" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\app.config">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="Properties\Settings.settings" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\Properties\Settings.settings">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmInputDatePeriod.resx" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmInputDatePeriod.resx">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmInputDecValue.resx" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmInputDecValue.resx">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmMain.resx" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmMain.resx">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmNaklR.resx" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmNaklR.resx">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmNaklRRet.resx" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmNaklRRet.resx">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="fmServerSettings.resx" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\fmServerSettings.resx">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="Properties\Resources.resx" Description="Успешно создана резервная копия файла D:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\Backup\Properties\Resources.resx">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="PrintCheck.csproj" Description="Проект успешно преобразован">
+</Event><Event ErrorLevel="3" Project="PrintCheck" Source="PrintCheck.csproj" Description="Converted">
+</Event><Event ErrorLevel="0" Project="" Source="PrintCheck.sln" Description="Преобразование решения успешно завершено">
+</Event><Event ErrorLevel="3" Project="" Source="PrintCheck.sln" Description="Converted">
+</Event><Event ErrorLevel="0" Project="PrintCheck" Source="PrintCheck.csproj" Description="Сканирование завершено: обновление для файлов проекта не требуется.">
+</Event></UpgradeLog>

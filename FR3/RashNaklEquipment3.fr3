@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" Version="3.20" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38727,4430746296" ReportOptions.Description.Text="" ReportOptions.LastChange="42562,5900679861" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C656674022803546F7002280844617461736574730100095661726961626C65730100055374796C650100">
+  <TfrxReportPage Name="Page1" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" PrintOnPreviousPage="True" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" Height="287,24428" Left="0" Top="18,89765" Width="718,1107" AllowSplit="True" ColumnWidth="0" ColumnGap="0" RowCount="1">
+      <TfrxMemoView Name="Memo1" Left="7,55906" Top="8,69291339" Width="181,41744" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="3" ParentFont="False" Text="[SummaBreak]"/>
+      <TfrxMemoView Name="Memo2" Left="7,55906" Top="27,5905511811024" Width="151,1812" Height="41,57483" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="3" ParentFont="False" Text="[SummaTara]"/>
+      <TfrxMemoView Name="Memo5" Left="291,02381" Top="8,77953" Width="257,10030005" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="3" HAlign="haRight" ParentFont="False" Text="Всього на суму:"/>
+      <TfrxMemoView Name="Memo8" Left="554,94951088" Top="8,77953" Width="142,32338039" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="3" HAlign="haRight" ParentFont="False" Text="[Summa] "/>
+      <TfrxMemoView Name="Memo9" Left="162,51979" Top="27,67718" Width="540,47279" Height="41,57483" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="3" ParentFont="False" Text="[SummaString]"/>
+      <TfrxMemoView Name="Memo10" Left="7,55906" Top="69,25201" Width="661,41775" Height="18,89765" Text="Кількість одиниць: [KolString]"/>
+      <TfrxMemoView Name="Memo11" Left="37,7953" Top="95,70872" Width="661,41775" Height="18,89765" Text="[Akciz]"/>
+      <TfrxMemoView Name="Memo12" Left="37,7953" Top="133,50402" Width="332,59864" Height="18,89765" Text="[Отпустил] [Должность] [ФИО2]"/>
+      <TfrxMemoView Name="Memo13" Left="393,07112" Top="133,50402" Width="302,3624" Height="18,89765" Text="[Получил]"/>
+      <TfrxMemoView Name="Memo14" Left="423,30736" Top="156,1812" Width="128,50402" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[фио]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

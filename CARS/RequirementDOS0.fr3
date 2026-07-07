@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" Version="3.20" DotMatrixReport="True" EngineOptions.MaxMemSize="10000000" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="2047" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38715,5464995602" ReportOptions.Description.Text="" ReportOptions.LastChange="38755,6206113426" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C656674027803546F7003CA0008446174617365747301010C5300000020446174615365743D22666D4F7463686574382E66727844424453526571756972656D656E744865616465722220446174615365744E616D653D22667244426473526571756972656D656E74486561646572220000095661726961626C65730100055374796C650100">
+  <TfrxDMPPage Name="Page1" PaperWidth="210,819863845505" PaperHeight="296,862308276426" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="0" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" PrintIfEmpty="False" PrintOnPreviousPage="True" HGuides.Text="" VGuides.Text="" FontStyle="1">
+    <TfrxHeader Name="Header1" Height="17" Left="0" Top="17" Width="796,8">
+      <TfrxDMPMemoView Name="DMPMemo1" Left="0" Top="0" Width="67,2" Height="17" Text="№"/>
+      <TfrxDMPMemoView Name="DMPMemo2" Left="76,8" Top="0" Width="67,2" Height="17" Text="Дата"/>
+      <TfrxDMPMemoView Name="DMPMemo3" Left="153,6" Top="0" Width="96" Height="17" Text="Получатель"/>
+      <TfrxDMPMemoView Name="DMPMemo4" Left="364,8" Top="0" Width="96" Height="17" Text="Сумма"/>
+      <TfrxDMPMemoView Name="DMPMemo5" Left="460,8" Top="0" Width="96" Height="17" Text="Адрес"/>
+      <TfrxDMPMemoView Name="DMPMemo6" Left="652,8" Top="0" Width="86,4" Height="17" Text="Заказчик"/>
+    </TfrxHeader>
+    <TfrxMasterData Name="MasterData1" Height="17" Left="0" Top="51" Width="796,8" ColumnWidth="0" ColumnGap="0" DataSet="fmOtchet8.frxDBDSRequirementHeader" DataSetName="frDBdsRequirementHeader" RowCount="0" Stretched="True">
+      <TfrxDMPMemoView Name="DMPMemo7" Left="0" Top="0" Width="67,2" Height="17" StretchMode="smMaxHeight" DataField="Nom" DataSet="fmOtchet8.frxDBDSRequirementHeader" DataSetName="frDBdsRequirementHeader" Text="[frDBdsRequirementHeader.&#34;Nom&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo8" Left="67,2" Top="0" Width="76,8" Height="17" StretchMode="smMaxHeight" DataField="DateNakl" DataSet="fmOtchet8.frxDBDSRequirementHeader" DataSetName="frDBdsRequirementHeader" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="dd.mm.yy" DisplayFormat.Kind="fkDateTime" HAlign="haRight" Text="[frDBdsRequirementHeader.&#34;DateNakl&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo9" Left="153,6" Top="0" Width="201,6" Height="17" StretchMode="smMaxHeight" DataField="NameLong" DataSet="fmOtchet8.frxDBDSRequirementHeader" DataSetName="frDBdsRequirementHeader" Text="[frDBdsRequirementHeader.&#34;NameLong&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo10" Left="364,8" Top="0" Width="86,4" Height="17" StretchMode="smMaxHeight" DataField="Summa" DataSet="fmOtchet8.frxDBDSRequirementHeader" DataSetName="frDBdsRequirementHeader" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" HAlign="haRight" Text="[frDBdsRequirementHeader.&#34;Summa&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo11" Left="460,8" Top="0" Width="192" Height="17" StretchMode="smMaxHeight" DataField="Address" DataSet="fmOtchet8.frxDBDSRequirementHeader" DataSetName="frDBdsRequirementHeader" Text="[frDBdsRequirementHeader.&#34;Address&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo12" Left="652,8" Top="0" Width="86,4" Height="17" StretchMode="smMaxHeight" DataField="PointName" DataSet="fmOtchet8.frxDBDSRequirementHeader" DataSetName="frDBdsRequirementHeader" HAlign="haRight" Text="[frDBdsRequirementHeader.&#34;PointName&#34;]"/>
+    </TfrxMasterData>
+    <TfrxReportSummary Name="ReportSummary1" Height="17" Left="0" Top="102" Width="796,8">
+      <TfrxDMPMemoView Name="DMPMemo13" Left="355,2" Top="0" Width="96" Height="17" DataSet="fmOtchet8.frxDBDSRequirementHeader" DataSetName="frDBdsRequirementHeader" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" FontStyle="1" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frDBdsRequirementHeader.&#34;Summa&#34;&#62;,MasterData1)]"/>
+    </TfrxReportSummary>
+  </TfrxDMPPage>
+</TfrxReport>

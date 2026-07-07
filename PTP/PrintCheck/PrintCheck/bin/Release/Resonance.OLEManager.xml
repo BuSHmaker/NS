@@ -1,0 +1,2755 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Resonance.OLEManager</name>
+    </assembly>
+    <members>
+        <member name="M:Resonance.Internal.extention_methods.get_frac_digits(System.Decimal)">
+            <summary>[шайтанкод]. возвращает количество знаков после запятой в значении типа decimal,
+            т.е. 0.123 -> 3, 1.00 -> 2</summary>
+        </member>
+        <member name="M:Resonance.Internal.maria_internal.РежимАртикульнойТаблицы(System.Boolean)">
+            <summary>
+            article table mode
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.maria_internal.command_with_retry(System.String,System.Func{System.Boolean},System.Func{System.Boolean},System.Int32)">
+            <summary>
+            выполняет команду, пытаясь игнорировать ошибки связи
+            </summary>
+            <param name="command">команда</param>
+            <param name="не_требуется">(если вернёт true - выполнение завершается успешно)</param>
+            <param name="успех">(если вернёт true - выполнение завершается успешно)</param>
+            <param name="max_retries">макс.количество повторов</param>
+        </member>
+        <member name="T:Resonance.M301ManagerApplication">
+            <summary>
+            M301Manager.Application
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.#ctor">
+            <summary>
+            new M301Manager.Application()
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.CheckCopy">
+            <summary>
+            печатает копию последнего чека. ЭККА допускает печать не более одной копии чека
+            </summary>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.ClearFreeTextLines">
+            <summary>
+            отменяет строки чека, добавленые командой FreeTextLine
+            </summary>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.CloseTextDocument(System.Int32)">
+            <summary>
+            закрывает и печатает служебный документ
+            </summary>
+            <param name="unused" ignore="true">не используется</param>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.CloseTextDocument">
+            <summary>
+            закрывает и печатает служебный документ
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.CutAndBeep(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Управляет работой обрезчика чековой ленты и звуковым сигналом
+            </summary>
+            <param name="CutterOn">включает(1) или выключает(0) автоматическую обрезку чековой ленты после завершения печати чека</param>
+            <param name="BeepOn">включает(1) или выключает(0) функцию звукового сигнала после завершения печати чека</param>
+            <param name="PartialCutOn">включает(1) или  включает(0) функцию неполной обрезки чековой ленты. Имеет значение только при включенной функции автоматической обрезки</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.Done">
+            <summary>
+            закрывает соединение с ЭККА
+            </summary>
+            <returns></returns>
+            <category>установка соединения</category>
+            <order>5</order>
+            <remarks>Аппаратное ограничение: повторная установка связи через СОМ-порт возможна не ранее чем через 3 секунды после разъединения (это вызвано особенностью работы ЭККА). В большинстве случаев это не должно создавать проблемы, разве что вызов следующий вызов Init может занимать больше времени
+            Алиас: Disconnect
+            </remarks>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.Feed(System.Int32)">
+            <summary>
+            осуществляет прогон чековой ленты
+            </summary>
+            <param name="LinesToFeed">число от 0 до 65535 – количество  шагов двигателя протяжки чековой ленты (шаг 0,125 мм)</param>
+            <returns></returns>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.GetDocumentsInfo">
+            <summary>
+            возвращает информацию о номерах чеков, документов, идентификаторов транзакций
+            </summary>
+            <returns>ответ ЭККА на команду GLCN протокола ФР (формат ответа отличается у разных моделей ЭККА)</returns>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.GetDocumentsInfoXML">
+            <summary>
+            возвращает информацию о номерах чеков, документов, идентификаторов транзакций
+            </summary>
+            <returns>XML-строка</returns>
+            <example>
+            <![CDATA[
+            <?xml version="1.0"?>
+                <m301_documents_info>
+                    <documents_info last_check_num="50" last_doc_num="12" last_serv_doc_num="238" article_mode="2" fiscal_report_made="0" fiscal_report_num="10" />
+                </m301_documents_info>
+            ]]>
+            </example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.GetPortNumber">
+            <summary>
+            возвращает номер СОМ-порта, указаный при вызове Init/InitEx.
+            </summary>
+            <returns>номер СОМ-порта. Для TCP/IP-подключений возвращает 0</returns>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.GetPrinterSerialNumber">
+            <summary>
+            возвращает заводской номер ЭККА
+            </summary>
+            <returns>10-значный заводской номер</returns>
+            <example>1234567890</example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.GetPrinterTime">
+            <summary>
+            возвращает текущее время ЭККА
+            </summary>
+            <returns>ответ ЭККА на команду GETD</returns>
+            <example>20130606110200</example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.Init(System.Object,System.String,System.String,System.Int32,System.String)">
+            <summary>
+            устанавливает подключение к ЭККА
+            </summary>
+            <param name="PortName">имя порта или IP-адрес ЭККА</param>
+            <param name="CashierName">имя кассира</param>
+            <param name="EkkaPassword">пароль доступа к ЭККА</param>
+            <param name="showStatusDialogs">отображать состояние длительно выполняющихся операций</param>
+            <param name="unused" ignore="true">не используется</param>
+            <returns></returns>
+            <category>установка соединения</category>
+            <order>1</order>
+            <remarks>Алиас: Connect</remarks>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.Connect(System.Object,System.String,System.String,System.Int32)">
+            <summary>
+            устанавливает подключение к ЭККА
+            </summary>
+            <param name="PortName">имя порта или IP-адрес ЭККА</param>
+            <param name="CashierName">имя кассира</param>
+            <param name="EkkaPassword">пароль доступа к ЭККА</param>
+            <param name="showStatusDialogs">отображать состояние длительно выполняющихся операций</param>       
+            <returns></returns>
+            <category>установка соединения</category>
+            <order>1</order>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.Init(System.Int32,System.String,System.String,System.Int32,System.String)">
+            <summary>
+            устанавливает подключение к ЭККА
+            </summary>
+            <param name="portNumber">номер ком-порта</param>
+            <param name="CashierName">имя кассира</param>
+            <param name="EkkaPassword">пароль доступа к ЭККА</param>
+            <param name="showStatusDialogs">отображать состояние длительно выполняющихся операций</param>
+            <param name="unused" ignore="true">не используется</param>
+            <returns></returns>
+            <category>установка соединения</category>
+            <order>1</order>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.Init(System.String,System.String,System.String,System.Boolean,System.String)">
+             <summary>
+             устанавливает подключение к ЭККА
+             </summary>
+             <param name="portName">имя порта или IP-адрес ЭККА</param>
+             <param name="CashierName">имя кассира</param>
+             <param name="EkkaPassword">пароль доступа к ЭККА</param>
+             <param name="showStatusDialogs">отображать состояние длительно выполняющихся операций</param>
+             <param name="unused" ignore="true">не используется</param>
+             <returns></returns>
+             <category>установка соединения</category>
+             <order>2</order>
+             <remarks><![CDATA[
+             В поле portName допускается передача следующих значений:
+             - название ком-порта, например "COM1"
+             - IP-адрес ЭККА, например "192.168.12.34"
+             - IP-адрес ЭККА и порт, например "192.168.12.34:4545"
+             - hostname/FQDN аппарата, например "kassa1.company.com.ua" или "kassa1.company.com.ua:4545"
+             - строка вида tcp://&lt;hostname|ip&gt;[:port], например "tcp://192.168.12.34"
+            
+             Также следует учитывать, ЭККА одновременно может работать только с одним соединением
+             ]]>
+             </remarks>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.NullCheck">
+            <summary>
+            печатает "нулевой" чек
+            </summary>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.OpenCashBox">
+            <summary>
+            открывает денежный ящик
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.OpenTextDocument">
+            <summary>
+            открывает служебный документ
+            </summary>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PeriodicalFiscalReport(System.Int32,System.Int32)">
+            <summary>
+            печатает фискальный отчёт за указаный период
+            </summary>
+            <param name="FirstZReport">номер первого Z-отчёта в периоде</param>
+            <param name="LastZReport">номер последного Z-отчёта в периоде</param>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PeriodicalFiscalReportDate(System.DateTime,System.DateTime)">
+            <summary>
+            печатает фискальный отчёт за указаный период
+            </summary>
+            <param name="DateFrom">начальная дата</param>
+            <param name="DateTo">конечная дата</param>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PrintZeroZReport">
+            <summary>
+            принудительно открывает новую фискальную смену.
+            </summary>
+            <returns></returns>
+            <remarks>Несмотря на название, ничего не печатает.
+            Алиас для OpenBusinessDay c целью сохранения обратной совместимости</remarks>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.OpenBusinessDay">
+            <summary>
+            принудительно открывает новую фискальную смену.
+            </summary>
+            <returns></returns>
+            <remarks>Обычно фискальная смена открывается автоматически при выполнении команды OpenCheck, потому использовать данную функцию для открытия смены необязательно.
+            Данную функцию следует использовать, когда необходимо явно открыть смену</remarks>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PutToDisplay(System.String,System.String)">
+            <summary>
+            выводит сумму на встроеный дисплей ЭККА
+            </summary>
+            <param name="Line1">одно из следующих значений: "ВАРТІСТЬ"/"СУМА"/"ЗДАЧА"</param>
+            <param name="Line2">сумма для отображения</param>
+            <returns></returns>
+            <remarks>функцию также можно вызывать с одним параметром вместо двух, тогда первый параметр считается разным "СУМА"</remarks>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PutToExternalDisplay(System.String,System.Int32)">
+            <summary>
+            выводит текст на выносной дисплей ЭККА
+            </summary>
+            <param name="LineText">текст</param>
+            <param name="ClearBeforePut" ignore="true">не используется</param>
+            <returns></returns>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetCheckBottomLine(System.String)">
+            <summary>
+              Программирование необязательной  заключительной  строки на чеках
+            </summary>
+            <param name="CheckBottomLine">текст</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetCheckBottomLineEx(System.Int32,System.Int32,System.Int32,System.String)">
+            <summary>
+            Программирование  нескольких  необязательных заключительных строк на чеке
+            </summary>
+            <param name="LineIndex">номер строки, 0-9</param>
+            <param name="PrintOnJournal">0/1 - печать на контрольной ленте</param>
+            <param name="PrintMode">0/1/2/3 - обычный текст/текст двойной ширины/текст двойной высоты/текст двойной ширины и высоты</param>
+            <param name="LineText">текст</param>
+            <returns></returns>
+            <remarks>
+            передача LineIndex=-1 очищает все строки, заданые через SetCheckBottomLineEx
+            </remarks>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetCheckHeadLine(System.String)">
+            <summary>
+            Программирование  заголовочной  информационной  строки  на чеке
+            </summary>
+            <param name="CheckHeadLine">текст заголовка чеков</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetCheckMessagesMode(System.Int32)">
+            <summary>
+            Задание набора служебных сообщений на чеке
+            </summary>
+            <param name="Mode">0 - '0' торговые ( розница, опт),
+            1 - автостанции, вокзалы
+            2 - услуги по кредитованию, ломбарды, игорный бизнес</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetContinousPaperPrintMode(System.Int32)">
+            <summary>
+             Управляет печатью документов на непрерывной ленте.
+            </summary>
+            <param name="ContinousPaper">0/1 - обычная печать документов с отделением друг от друга обрезкой/печать документов без отделения друг от друга</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetCurrentCurrency(System.String)">
+            <summary>
+            Изменяет название текущей национальной денежной единицы.
+            </summary>
+            <param name="CurrencyName">название национальной денежной единицы</param>
+            <returns></returns>
+            <remarks>Функция не поддерживается</remarks>
+            <category>Настройка параметров</category>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetInternalTime(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            изменяет текущее время ЭККА
+            </summary>
+            <param name="Hours">часы</param>
+            <param name="Minutes">минуты</param>
+            <param name="Seconds">секунды</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+            <remarks>в соответствии с ограничениями ЭККА, изменение времени допускается только после выполнения Z-отчёта, новое время должно быть в пределах ±90 минут от текущего времени</remarks>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetTableMode(System.Int32)">
+            <summary>
+            Устанавливает/выключает режим табличного вывода при печати чека
+            </summary>
+            <param name="TableMode">0 - выключение табличного режима, 1 - включение табличного режима</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.XReport">
+            <summary>
+            печатает X-отчёт
+            </summary>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.XReportAsync">
+            <summary>
+            запускает фоновую печать Х-отчёта
+            </summary>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.ZReport">
+            <summary>
+            закрывает фискальную смену и печатает Z-отчёт
+            </summary>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.ZReportAsync">
+            <summary>
+            закрывает фискальную смену и печатает Z-отчёт (операция производится в фоне)
+            </summary>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.Passthrough(System.String)">
+            <summary>
+            передаёт команду низкоуровневого протокола для обработки непосредственно в ЭККА
+            </summary>
+            <param name="cmd">команда протокола ЭККА</param>
+            <returns>ответ ЭККА на команду, в соответствии с протоколом ЭККА (массив строк)</returns>
+            <example>[ "WAIT", "SYNC123", "DONE", "READY" ]</example>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PeriodicalFiscalReportEx(System.Int32,System.Int32,System.Boolean)">
+            <summary>
+            печатает фискальный отчёт за указаный период
+            </summary>
+            <param name="FirstZReport">номер первого Z-отчёта</param>
+            <param name="LastZReport">номер последного Z-отчёта</param>
+            <param name="print_full_report">false/true - печать сокращенного/полного отчёта</param>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PeriodicalFiscalReportDateEx(System.DateTime,System.DateTime,System.Boolean)">
+            <summary>
+            печатает фискальный отчёт за указаный период
+            </summary>
+            <param name="DateFrom">начальная дата</param>
+            <param name="DateTo">конечная дата</param>
+            <param name="print_full_report">false/true - печать сокращенного/полного отчёта</param>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PutSumToDisplay(System.Int32,System.Int32)">
+            <summary>
+            выводит сумму на встроеный дисплей ЭККА
+            </summary>
+            <param name="sum">сумма</param>
+            <param name="kind">тип выводимого числа: 1/2/3 - цена/сумма/сдача</param>
+            <returns></returns>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.InitAuto(System.String,System.String)">
+            <summary>
+            осуществляет поиск и установку соединения с ЭККА.
+            </summary>
+            <param name="username">имя кассира</param>
+            <param name="password">пароль кассира</param>
+            <returns></returns>
+            <remarks>
+            Перебирает все доступные в системе СОМ-порты, пытается установить связь с ЭККА на каждом из этих портов.
+            В случае, если к компьютеру подключено более одного ЭККА, рекомендуется использовать функцию Init.
+            Также следует обратить внимание, что InitAuto не выполняет поиск ЭККА в сети.
+            Алиас: ConnectAuto
+            </remarks>
+            <category>установка соединения</category>
+            <order>3</order>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.GetTimeToPendingLock">
+            <summary>
+            Возвращает время до блокировки ЭККА в секундах (сбрасывается на значение '72 часа' после каждого успешного сеанса связи с сервером ДПА).
+            Отрицательное значение означает, что ЭККА заблокирован.
+            Значение 999999999 означает, что ЭККА не поддерживает блокировку (старые модели)
+            </summary>
+            <category>Информация</category>
+            <returns>Время до блокировки ЭККА в секундах</returns>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.CloseBusinessDay">
+            <summary>
+            закрывает фискальную смену и печатает Z-отчёт
+            </summary>
+            <returns></returns>
+            <category>печать отчётов</category>
+            <seealso cref="M:Resonance.Internal.ApplicationBase.ZReport"/>
+            <remarks>алиас для ZReport</remarks>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.CloseBusinessDayAsync">
+            <summary>
+            закрывает фискальную смену и печатает Z-отчёт (операция производится в фоне)
+            </summary>
+            <returns></returns>
+            <category>печать отчётов</category>
+            <seealso cref="M:Resonance.Internal.ApplicationBase.ZReportAsync"/>
+            <remarks>алиас для ZReportAsync</remarks>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.ConfigureAutoSettlement(System.Int32)">
+            <summary>
+            настроивает процедуру автоматической отправки данных в ДПА
+            </summary>
+            <param name="minutes">задаёт интервал автоматической отправки данных в ДПА в минутах</param>
+            <returns></returns>
+            <remarks>ЭККА будет предпринимать попытку отправки данных в ДПА через указаное количество минут.
+            Значение по-умолчанию: 360 (6 часов)
+            Значение 0 отключает автоматическую отправку данных (в этом случае данные должны передаваться вручную с помощью команды Settlement, иначе через 72 часа ЭККА заблокируется)</remarks>
+            <category>Отправка чеков на сервер ДПА</category>
+            <order>10</order>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.Settlement">
+            <summary>
+            Отправляет данные на сервер ДПА
+            </summary>
+            <returns></returns>
+            <remarks>операция может занимать от нескольких секунд до нескольких минут, в зависимости от объёма отправляемых данных и качества связи</remarks>
+            <seealso cref="M:Resonance.Internal.ApplicationBase.SettlementAsync"/>
+            <category>Отправка чеков на сервер ДПА</category>
+            <order>51</order>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SettlementAsync">
+            <summary>
+            Иниициирует фоновую отправку данных на сервер ДПА
+            </summary>
+            <returns>всегда возвращает 1</returns>
+            <category>Отправка чеков на сервер ДПА</category>
+            <order>52</order>
+            <see cref="M:Resonance.Internal.ApplicationBase.Settlement"/>
+            <see cref="P:Resonance.Internal.ApplicationBase.SettlementState"/>
+            <see cref="M:Resonance.Internal.ApplicationBase.AbortSettlementAsync(System.Boolean)"/>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.AbortSettlementAsync(System.Boolean)">
+            <summary>
+            отменяет операцию, инициированую вызовом SettlementAsync()
+            </summary>
+            <returns>всегда возвращает 1</returns>
+            <category>Отправка чеков на сервер ДПА</category>
+            <param name="wait_idle">
+            wait_idle=false: прерывает фоновую операцию отправки и немедленно возвращает управление (действие по-умолчанию);
+            wait_idle=true: прерывает фоновую операцию и ждёт, пока фоновая операция будет остановлена (может занять 5-30 секунд)</param>
+            <order>53</order>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.GetBusinessDayState">
+            <summary>
+            позволяет определить состояние фискальной смены ЭККА
+            </summary>
+            <returns>0 (произошла ошибка), 1 (смена закрыта), 2 (смена открыта)</returns>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetLogo(System.Byte[],System.Boolean)">
+            <summary>
+            загружает логотип в ЭККА из памяти
+            </summary>
+            <param name="image">логотип</param>
+            <param name="invert">инвертировать цвета</param>
+            <returns></returns>
+            <remarks>поддерживаемые форматы: bmp, gif, jpeg, png
+            Если размер изображения превышает 432x192, оно будет уменьшено
+            </remarks>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.SetLogoFromFile(System.String,System.Boolean)">
+            <summary>
+            загружает логотип в ЭККА из файла
+            </summary>
+            <param name="path">путь к файлу логотипа</param>
+            <param name="invert">инвертировать цвета</param>
+            <returns></returns>
+            <remarks>поддерживаемые форматы: bmp, gif, jpeg, png
+            Если размер изображения превышает 432x192, оно будет уменьшено
+            </remarks>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.ClearLogo">
+            <summary>
+            отменяет печать логотипа на чеках
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PrintQR(System.String,System.Int32,System.Int32)">
+            <summary>
+            печатает QR-код на чеке
+            </summary>
+            <param name="data">текст для кодирования и печати</param>
+            <param name="size">размер QR-кода (10..100) при печати, в процентах от ширины бумаги (по-умолчанию: 67%)</param>
+            <param name="error_correction_level">уровень коррекции ошибок (значения: 1(7%),2(15%),3(25%),4(30%) или 7,15,25,30)</param>
+            <category>печать чеков</category>
+            <remarks>Используется так же, как FreeTextLine. Внутренне использует функции UploadImage/PrintImage</remarks>
+            <order>1000001</order>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.UploadImage(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Загружает штрихкод/2D-код в ЭККА для последующего использования с помощью PrintImage.
+            </summary>
+            <param name="image">картинка (bmp,png,gif,jpeg)</param>
+            <param name="zoom_x">масштабирование по ширине (1..10)</param>
+            <param name="zoom_y">масштабирование по высоте (1..160)</param>
+            <category>печать чеков</category>
+            <remarks>максимальный размер загружаемой картинки - 160x160, картинка печатается по центру ленты. Для печати произвольных одномерных штрих-кодов рекомендуется загружать картинку высотой в один пиксель и растягивать её по вертикали (zoom_y = ~50). В зависимости от размера картинки и скорости соединения, время выполнения команды может достигать нескольких секунд (максимально: 15с при загрузке 160х160 на минимальной скорости 9600), 
+            поэтому рекомендуется минимизировать количество вызовов этой функции и размер загружаемой картинки.
+            </remarks>
+            <order>1000002</order>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.LoadImageFrom(System.String,System.Int32,System.Int32)">
+            <summary>
+            Загружает штрихкод/2D-код в ЭККА из файла для последующего использования с помощью PrintImage.
+            </summary>
+            <param name="imagepath">путь к файлу (bmp,png,gif,jpeg)</param>
+            <param name="zoom_x">масштабирование по ширине (1..10)</param>
+            <param name="zoom_y">масштабирование по высоте (1..160)</param>
+            <category>печать чеков</category>
+            <remarks>максимальный размер загружаемой картинки - 160x160, картинка печатается по центру ленты. Для печати произвольных одномерных штрих-кодов рекомендуется загружать картинку высотой в один пиксель и растягивать её по вертикали (zoom_y = ~50). В зависимости от размера картинки и скорости соединения, время выполнения команды может достигать нескольких секунд (максимально: 15с при загрузке 160х160 на минимальной скорости 9600), 
+            поэтому рекомендуется минимизировать количество вызовов этой функции и размер загружаемой картинки.
+            </remarks>
+            <order>1000003</order>
+        </member>
+        <member name="M:Resonance.Internal.ApplicationBase.PrintImage(System.Int32)">
+            <summary>
+            Добавляет в чек штрихкод/2D-код, загруженый с помощью UploadImage/LoadImageFrom
+            </summary>
+            <param name="placeBeforeFiscalPart">печатать картинку до(1) или после(0) фискальной части чека</param>
+            <returns></returns>
+            <category>печать чеков</category>
+            <remarks>Используется так же, как FreeTextLine</remarks>
+            <order>1000004</order>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.LastErrorCode">
+            <summary>
+            Мнемоника сообщение об ошибке - соответствует мнемоникам ошибок, возвращаемым ЭККА.
+            Значение обнуляется после прочтения. В случае отсутствия ошибок возвращается null.
+            Добавлены также следующие мнемоники ошибок:
+                TOOBIGQTY - Слишком большое количество товара в строке чека
+                INVALIDTAX - недопустимая налоговая ставка
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.LastErrorMessage">
+            <summary>
+            Возвращает строку с сообщением о последней произошедшей ошибке. Это же сообщение выводится на экран, если ShowErrorMessages=1.
+            Значение обнуляется после прочтения.
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.ShowErrorMessages">
+            <summary>
+            Включает/выключает вывод на экран сообщений об ошибках
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.ShowStatusDialogs">
+            <summary>
+            Отображение состояния длительно выполняющихся операций
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.VerboseErrorMessages">
+            <summary>
+            включает/выключает расширеную информацию об ошибках
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.Version">
+            <summary>
+            возвращает версию ole-сервера
+            </summary>
+            <example>4.0.20130125</example>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.ThrowExceptionsOnError">
+            <summary>
+            Управляет поведением при возникновении ошибок.
+            При установке значения ThrowExceptionsOnError в false (значение по-умолчанию), ошибки при выполнении методов приводят к возврату значения '0'
+            При установке значения ThrowExceptionsOnError в true, ошибки при выполнении методов приводят к генерации исключений
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.SettlementState">
+            <summary>
+            Возвращает текущее состояние операции фоновой отправки данных на сервер ДПА.
+            Значения: 0 (операция SettlementAsync не запускалась), 1 (операция в процессе выполнения), 2 (операция завершена успешно), 3 (операция завершена с ошибкой), 4 (операция отменена вызовом AbortSettlementAsync)
+            </summary>
+            <category>Отправка чеков на сервер ДПА</category>
+            <seealso cref="M:Resonance.Internal.ApplicationBase.SettlementAsync"/>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.LastCheckNumber">
+            <summary>
+            номер последнего распечатаного фискального чека
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.NextCheckNumber">
+            <summary>
+            номер следующего фискального чека (LastCheckNumber+1)
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.LastDocumentNumber">
+            <summary>
+            номер последнего распечатаного служебного документа.
+            </summary>
+            <remarks>может соответствовать документу, распечатаному ЭККА по собственной инициативе (например, документ включения питания)</remarks>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.NextDocumentNumber">
+            <summary>
+            номер следующего служебного документа
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.LastTextDocumentNumber">
+            <summary>
+            номер последнего документа, распечатаного с помощью OpenTextDocument()...CloseTextDocument()
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.NextZNumber">
+            <summary>
+            номер следующего z-отчёта (номер текущей фискальной смены)
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.LogFile">
+            <summary>
+            задаёт имя файла для ведения логов (имеет более высокий приоритет, чем аналогичная настройка, заданая через штатную утилиту настройки)
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.SerialPortRate">
+            <summary>
+            задаёт скорость подключения к ЭККА через последовательный порт
+            </summary>
+            <remarks>Установленое значение будет использоваться при подключении к ЭККА через СОМ-порт при следующем вызове Init.
+            Допустимые значения: 4800,9600,19200,38400,57600,115200 (по-умолчанию: 115200)
+            </remarks>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.КСЕФ">
+            <summary>
+            обеспечивает чтение чеков из КЛЕФ (контрольная лента в электронном формате)
+            </summary>
+            <remarks>алиас для Journal</remarks>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.КЛЭФ">
+            <summary>
+            обеспечивает чтение чеков из КЛЕФ (контрольная лента в электронном формате)
+            </summary>
+            <remarks>алиас для Journal</remarks>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.Internal.ApplicationBase.Journal">
+            <summary>
+            обеспечивает чтение чеков из КЛЭФ (контрольная лента в электронном формате)
+            </summary>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.ArticleReport">
+            <summary>
+            печатает отчёт 'Реализация товаров и услуг в разрезе артикулов'
+            </summary>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.CloseCheck">
+            <summary>
+            закрывает и печатает фискальный чек
+            </summary>
+            <returns>сумма оплаты по чеку в копейках с учетом наложенных налогов</returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.CloseCheck(System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String)">
+            <summary>
+            закрывает и печатает фискальный чек
+            </summary>
+            <param name="cash">сумма оплаты наличными</param>
+            <param name="безнал1">сумма оплаты по форме оплаты "Безготівка.1"</param>
+            <param name="безнал2">сумма оплаты по форме оплаты "Безготівка.2"</param>
+            <param name="безнал3">сумма оплаты по форме оплаты "Безготівка.3"</param>
+            <param name="RRN">идентификатор транзакции платёжного терминала (RRN)</param>
+            <returns>сумма оплаты по чеку</returns>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.CloseCheckEx(System.Int32,System.Int32,System.Int32,System.Int32,System.String)">
+            <summary>
+            закрывает и печатает фискальный чек
+            </summary>
+            <param name="Cash">сумма оплаты наличными</param>
+            <param name="безнал2">сумма оплаты по форме оплаты "Безготівка.2"</param>
+            <param name="безнал1">сумма оплаты по форме оплаты "Безготівка.1"</param>
+            <param name="безнал3">сумма оплаты по форме оплаты "Безготівка.3"</param>
+            <param name="RRN">идентификатор транзакции платёжного терминала (RRN)</param>
+            <returns>сумма оплаты по чеку в копейках с учетом наложенных налогов или 0 в случае ошибки</returns>
+            <remarks white-space="normal"><![CDATA[
+            (!)Следует обратить внимание на порядок следования параметров безналичной оплаты, такой порядок требуется для совместимости со старыми версиями
+            olemanager (давным-давно кто-то <s>протупил</s> ошибочно поставил
+            неправильный порядок параметров и теперь его невозможно изменить, не сломав обратную совместимость).<br/>
+            Также, начиная с версии 4.1.20141209, можно закрывать чеки с помощью команд AddPayment(...)+CloseCheck(), этот способ лишён описаного недостатка.
+            <br/>
+            В ЭККА имеется возможность изменить названия форм оплаты "Безготівка.N" на любые другие, это можно сделать с помощью программы "Консоль администратора ЭККА Мария" (см. <a href="http://www.ekka.com.ua/tehpodderzhka-kassovyiy-apparat-mariya/">раздел "Техническая поддержка"</a> на официальном сайте компании)<br/>
+            <br/>
+            Печать чеков с использованием платёжного терминала описана в разделе 5.</br>
+            ]]></remarks>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.CloseGoodsGroup(System.String,System.String)">
+            <summary>
+            закрывает группу фискальных позиций в пределах чека. Группа должна быть предварительно открыта командой OpenGoodsGroup
+            </summary>
+            <param name="DiscountTotalsName">наименование итога по скидкам в пределах закрываемой группы</param>
+            <param name="UpcountTotalsName">наименование итога по надбавкам в пределах закрываемой группы</param>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.DiscountReport">
+            <summary>
+            печатает отчёт "Примененные скидки и надбавки"
+            </summary>
+            <returns></returns>
+            <category>печать отчётов</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.FiscalLine(System.String,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Object)">
+            <summary>
+            добавляет строку в фискальный чек
+            </summary>
+            <param name="название">название товара</param>
+            <param name="количество">количество в штуках или граммах (см. параметр GoodsDividual). При желании не печатать явно единичное количество  товара, укажите  значение  параметра 0</param>
+            <param name="цена">цена в копейках</param>
+            <param name="делимость">делимость товара. 0 - неделимый товар, параметр Qty интерпретируется как "штуки", 1 - делимый товар, параметр Qty интерпретируется как "граммы"</param>
+            <param name="налог1">номер схемы налогообложения товара (1-8, или 0, если не подлежит налогообложению)</param>
+            <param name="налог2">дополнительная схема налогообложения (0-8)</param>
+            <param name="код_артикула" typehint="int">код артикула (1..999999999) (при указании значений 0 или null используется автоматическое назначение кода)</param>
+            <returns>сумму в копейках по данной строке чека в случае успеха (без учёта наложеных налогов), 0 в случае неудачи</returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.FiscalLine(System.String,System.String,System.Decimal,System.Decimal,System.Nullable{System.Decimal},System.Decimal,System.String,System.Nullable{System.Int32},Resonance.FiscalLineOptions)">
+            <summary>
+            добавляет строку в фискальный чек
+            </summary>
+            <param name="Name1">название1</param>
+            <param name="Name2">название2</param>
+            <param name="Quantity">количество</param>
+            <param name="Price">цена</param>
+            <param name="Sum">сумма (цена*количество с учётом округления, можно не указывать)</param>
+            <param name="VAT">процент налоговой ставки</param>
+            <param name="discountName">название скидки</param>
+            <param name="articleNumber">номер артикула</param>
+            <param name="options">опции</param>
+            <returns></returns>
+            <ignore/>
+            <remarks>Name1 или Name2 может быть null.
+            Если заданы оба параметра, Name1 используется в качестве параметра для вызова метода LongName, Name2 - фискальное наименование товара
+            </remarks>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.FiscalLineEx(System.String,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Object,System.Int32,System.String,System.Int32)">
+            <summary>
+            добавляет строку в фискальный чек
+            </summary>
+            <param name="название">название товара</param>
+            <param name="количество">количество в штуках или граммах (см. параметр GoodsDividual). При желании не печатать явно единичное количество  товара, укажите  значение  параметра 0</param>
+            <param name="цена">цена в копейках</param>
+            <param name="делимость">делимость товара. 0 - неделимый товар, параметр Qty интерпретируется как "штуки", 1 - делимый товар, параметр Qty интерпретируется как "граммы"</param>
+            <param name="налог1">номер схемы налогообложения товара (1-8, или 0, если не подлежит налогообложению)</param>
+            <param name="налог2">дополнительная схема налогообложения (0-8)</param>
+            <param name="код_артикула" typehint="int">код артикула (1..999999999) (при указании значений 0 или null используется автоматическое назначение кода)</param>
+            <param name="направление_скидки">направление скидки. значения: -1/0/1 – нет_скидки/скидка/надбавка</param>
+            <param name="название_скидки">название скидки</param>
+            <param name="сумма_скидки">сумма скидки в копейках</param>
+            <returns>сумму в копейках по данной строке чека в случае успеха, 0 в случае неудачи</returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetArticleInfo(System.Int32)">
+            <summary>
+            возвращает регистры учета реализации артикула
+            </summary>
+            <param name="Article">номер артикула</param>
+            <returns>ответ ЭККА на команду ARTD
+            <![CDATA[
+            Ответ на команду содержит информацию: <c1><c2><c3><c4><c5><c6>[<c7>], где
+                <c1> - 4-х символьный номер запрошенного артикула (номер позиции в таблице артикулов) в формате 0000-F999
+                <c2> - 24 символа наименование артикула (товара).
+                <c3> - признак делимости
+                <c4> - 8 символов состояние налогообложения.
+                <c5> - 10 символов количество реализованного товара с данным артикулом в формате XXXXXX.XXXX.
+                <c6> - 10 символов общая сумма реализации товара с данным артикулом в копейках.
+                <c7> - 9 символов код артикула по бухгалтерской  (внутрисистемной) кодировке в диапазоне ["000000001".."999999999"] (<c7> передается только в режиме работы артикульной таблицы «Регистрация новых по бухгалтерским кодам»)
+                ]]>
+            </returns>
+            <example>0001Пакет                   1А000000000000100000000000006</example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetArticleInfoXML(System.Int32)">
+            <summary>
+            возвращает регистр учета реализации артикула
+            </summary>
+            <param name="Article">номер артикула</param>
+            <returns>XML-строка</returns>
+            <example>
+            <![CDATA[
+            <?xml version="1.0"?>
+            <m301_article>
+                <article index="11" name="Колбаса" dividual="1" taxes="1" soldqty="10000" salesum="100000"/>
+            </m301_article>
+            ]]>
+            </example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetCashInfo">
+            <summary>
+            возвращает информацию о движении средств по кассе
+            </summary>
+            <returns>ответ ЭККА на команду CCAS
+            <![CDATA[
+            Формат ответа: <c1><c2><c3><c4><c5><c6><c7><c8>, где <c1>...<c8> - 11-ти разрядные суммы соответственно: "Початковий Залишок", "Службове Внесення", "Службове Вилучення", "Одержано", "Видано", "Кiнцевий залишок",”Безготiвкова оплата”,“Безготiвкове повернення”.
+            ]]>
+            </returns>
+            <example>0000000000000000000000000000000000000000000600000000000000000000060000000000000000000000</example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetCashInfoXML">
+            <summary>
+            возвращает информацию о движении средств по кассе
+            </summary>
+            <returns>XML-строка</returns>
+            <example>
+            <![CDATA[
+            <?xml version="1.0"?>
+            <m301_cash_info>
+                <cash_info rest="02655501194" income="00000000000" outcome=00000000000" sales="00000000296" return=""00000000000" total="02655501490" check_income="00000000000" check_outcome="00000000000"/>
+            </m301_cash_info>
+            ]]>
+            </example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetCheckResult">
+            <summary>
+            возвращает суммы последнего отпечатаного фискального чека
+            </summary>
+            <returns>строка вида: НомерЧека;СумаРеализацииПоЧеку;СумаНаложенныхНалогов;СумаВложенныхНалогов;СумаНаложенныхНалоговСВычитанием;СумаВозвратаПоЧеку;ВозвратНаложенныхНалогов;ВозвратВложенныхНалогов;ВозвратНаложенныхНалоговСВычитанием
+            все суммы - в копейках
+            </returns>
+            <example>0000002338;0000000051;0000000000;0000000009;0000000000;0000000000;0000000000;0000000000;0000000000;</example>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetCheckResultXML">
+            <summary>
+            возвращает суммы последнего отпечатаного фискального чека
+            </summary>
+            <category>печать чеков</category>
+            <returns>XML-строка</returns>
+            <example>
+            <![CDATA[
+            <?xml version="1.0"?>
+            <m301_check_info>
+                <check_info check_number="0000000123" total="0000000236" onsale_taxes="0000000000" included_taxes="0000000000" saleincluded_taxes="0000000000" return="0000000000" return_onsale_taxes="0000000000" return_included_taxes="0000000000" return_saleincluded_taxes="0000000000"/>
+            </m301_check_info>
+            ]]>
+            </example>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetFiscalInfo">
+            <summary>
+            возвращает  состояние  дневных  фискальных регистров ЭККР
+            </summary>
+            <returns>ответ ЭККА на команду CFIS
+            <![CDATA[
+            Ответ на команду содержит информацию: <c1><c2>...<c20>, где
+             <c1> - 12 символов общий оборот реализации;
+             <c2>...<c8>  -  12-ти  символьные  суммы  оборотов  реализации  по  схемам налогообложения, соответствующих номерам ['А'..'З'];
+             <c9> - 12 символов 0
+             <c10> - 12 символов не облагаемый налогом оборот реализации.
+             <c11> - 12 символов общий оборот возврата;
+             <c12>...<c18>  -  12-ти  символьные  суммы  оборотов  возврата  по  схемам налогообложения, соответствующих номерам ['А'..'З'];
+             <c19> - 12 символов „0‟
+             <c20> - 12 символов не облагаемый налогом оборот возврата.
+             ]]>
+            </returns>
+            <example>000000000006000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000</example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetFiscalInfoXML">
+            <summary>
+            возвращает состояние дневных  фискальных регистров ЭККА
+            </summary>
+            <returns>XML-строка</returns>
+            <example>
+            <![CDATA[
+            <?xml version="1.0"?>
+                <m301_fiscal_info>
+                    <fiscal_info total="000000000246" tax1_total="000000000246" tax2_total="000000000000" tax3_total="000000000000" tax4_total="000000000000" tax5_total="000000000000" tax6_total="000000000000" tax7_total="000000000000" tax8_total="000000000000" untaxed_total="000000000000" return="000000000000" tax1_return="000000000000" tax2_return="000000000000" tax3_return="000000000000" tax4_return="000000000000" tax5_return="000000000000" tax6_return="000000000000" tax7_return="000000000000" tax8_return="000000000000" untaxed_return="000000000000"/>
+                </m301_fiscal_info>
+            ]]>
+            </example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetPrinterKeyPosition">
+            <summary>
+            возвращает положение системного ключа
+            </summary>
+            <returns>Положение ключа: 0/1/2/3/4/5 - О/Р/X/Z/П/*</returns>
+            <category>Информация</category>
+            <remarks>для ЭККА Мария-М304: сразу после включения возвращает значение 5, означающее, что положение ключа игнорируется.
+            При необходимости может быть изменено вызовом SetVirtualPrinterKeyPosition
+            </remarks>
+            <seealso cref="M:Resonance.M301ManagerApplication.SetVirtualPrinterKeyPosition(System.Int32)"/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetTaxesInfo">
+            <summary>
+            возвращает конфигурацию налогообложения ЭККА
+            </summary>
+            <returns>ответ ЭККА на команду CNAL</returns>
+            <example>2013020110200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000</example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetTaxesInfoXML">
+            <summary>
+            возвращает конфигурации налогообложения ЭККА
+            </summary>
+            <returns>XML-строка</returns>
+            <example>
+            <![CDATA[
+            <?xml version="1.0"?>
+            <m301_taxes>
+                <taxes>
+                    <tax index="0" date="11/19/03" type="1" value="20.00"/>
+                    <tax index="1" date="11/19/03" type="2" value="30.00"/>
+                    <tax index="2" date="11/19/03" type="1" value="10.00"/>
+                    <tax index="3" date="11/19/03" type="1" value="06.00"/>
+                </taxes>
+            </m301_article>
+            ]]>
+            </example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.LongName(System.String)">
+            <summary>
+            Позволяет задать дополнительную строку с названием товара/услуги. Эту функцию следует использовать непосредственно перед FiscalLine/FiscalLineEx
+            </summary>
+            <param name="Name">дополнительная строка с названием товара/услуги</param>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.MoveCash(System.Int32,System.Int32)">
+            <summary>
+            выполняет опрерацию внесения/изъятие наличных из кассы
+            </summary>
+            <param name="MoveDirection">0/1 - изъятие/внесение</param>
+            <param name="CashSum">сумма в копейках</param>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.OpenCheck(System.String)">
+            <summary>
+            открывает фискальный чек
+            </summary>
+            <param name="отдел">название торгового отдела</param>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.OpenGoodsGroup(System.String)">
+            <summary>
+            открывает группу товарных позиций
+            </summary>
+            <param name="название">название группы</param>
+            <returns></returns>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.OpenReturnCheck(System.String)">
+            <summary>
+            открывает фискальный чек возврата
+            </summary>
+            <param name="отдел">название торгового отдела</param>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetArticleMode(System.Int32)">
+            <summary>
+            устанавливает режим артикульной таблицы ЭККА
+            </summary>
+            <param name="ArticleMode">0 или 2 - новый режим артикульной таблицы</param>
+            <returns></returns>
+            <remarks>изменение режима артикульной таблицы допускается только при закрытой смене</remarks>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetCurrentCheckDirection(System.Int32)">
+            <summary>
+            Переключает текущий чек в режим возврата товара
+            </summary>
+            <param name="Direction">1</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetDeptAlias(System.String)">
+            <summary>
+            Программирует мнемонику торгового отдела
+            </summary>
+            <param name="Alias">мнемоника торгового отдела, напр. "Вiдд." "Окно", "Терм" (макс. 5 символов)</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetDiscountPrintMode(System.Int32)">
+            <summary>
+            Управляет печатью  информации  о  скидках/надбавках  в чеке
+            </summary>
+            <param name="PrintMode">0 – обычная  печать  информации  о  скидке-надбавке после  каждой  фискальной  позиции  в  чеке,
+            1 -  печать  информации  об итоговой скидке-надбавке только в итоге чека.</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetDiscountUpcountTotalsName(System.String,System.String)">
+            <summary>
+            Устанавливает наименования  итогов  по  скидкам/надбавкам  в пределах закрываемого чека
+            </summary>
+            <param name="DiscountTotalsName">наименование  итога  по скидкам</param>
+            <param name="UpcountTotalsName">наименование  итога  по  надбавкам</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetDoubledTaxCalcMode(System.Int32,System.Int32)">
+            <summary>
+            управляет расчётом  налогооблагаемого  оборота  при применении двух налогов
+            </summary>
+            <param name="налог1">1-8 - идентификатор  (номер)  первой  применяемой  схемы налогообложения</param>
+            <param name="налог2">1-8 - идентификатор  (номер)  второй  применяемой  схемы налогообложения</param>
+            <returns></returns>
+            <remarks><![CDATA[
+            Вызывается непосредственно перед каждым вызовом FiscalLine/FiscalLineEx, если требуется указать порядок начисления двух налогов.
+            В частности, для корректного начисления 5% акцизного сбора, следует использовать вызов SetDoubledTaxCalcMode(2,1) непосредственно перед вызовом FiscalLine (предполагается, что в РРО предварительно запрограммирован вложеный налог Б=5%)
+            ]]></remarks>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetLinePrintingOn">
+            <summary>
+            устанавливает режим «построчной» печати чека
+            </summary>
+            <returns></returns>
+            <remarks>Применяется до открытия чека командой OpenCheck. Действует только в пределах одного чека.
+            После каждой команды создания фискальной позиции чека  производится полная выгрузка буфера печати
+            с ожиданием окончания физического процесса печати и контролем исправности принтера (в т.ч. наличия бумаги)</remarks>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetOnSaleTaxes(System.Int32)">
+            <summary>
+            Определяет  режим печати  информации  о  наложенных налогах
+            </summary>
+            <param name="on">1 - наложенные налоги печатаются после каждой товарной строки в чеке, 0 - сумма наложенных налогов единожды печатается перед строкой "РАЗОМ"</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetOnSaleTaxesPrintMode(System.Int32)">
+            <summary>
+            Определяет  режима  печати  информации  о  наложенных налогах
+            </summary>
+            <param name="on">0/1. 1 - наложенные налоги печатаются после каждой товарной строки в чеке, 0 - сумма наложенных налогов единожды печатается перед строкой "РАЗОМ"</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetPrintingDoubleWidth(System.Int32)">
+            <summary>
+            ничего не делает (функция оставлена из соображений обратной совместимости)
+            </summary>
+            <param name="DoubleWidth"></param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetReturnCheckNumber(System.Int32)">
+            <summary>
+            Устанавливает номера чека, по которому производится возврат. Функция должна вызываться перед вызовом OpenReturnCheck
+            </summary>
+            <param name="CheckNumber">номер чека, по которому производится возврат</param>
+            <returns></returns>
+            <seealso cref="M:Resonance.M301ManagerApplication.SetReturnCheckNumberStr(System.String)"/>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetReturnCheckNumberStr(System.String)">
+            <summary>
+            Устанавливает номера чеков, по которым производится возврат
+            </summary>
+            <param name="CheckNumbers">номера чеков, по которым производится возврат</param>
+            <returns></returns>
+            <seealso cref="M:Resonance.M301ManagerApplication.SetReturnCheckNumber(System.Int32)"/>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetTaxesCalcMode(System.Int32)">
+            <summary>
+            Переключает режим расчета наложенных налогов (разница в способе округления).
+            </summary>
+            <param name="SaleTaxesOnTotal">1 (установка по  умолчанию) - наложенные налоги насчисляются со всей сумы чека.
+            0 - наложенные налоги начисляются на каждый товар в отдельности, а затем сумируются</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.Storn">
+            <summary>
+            Удаляет предыдущую фискальную позицию чека
+            </summary>
+            <returns></returns>
+            <category>печать чеков</category>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.OpenCheckEx(System.String,System.Boolean)">
+            <summary>
+            открывает фискальный чек
+            </summary>
+            <param name="department">торговый отдел</param>
+            <param name="use_payment_terminal">разрешает использование платёжного терминала для оплаты (см. раздел 5)</param>
+            <returns></returns>
+            <remarks><![CDATA[Вызов OpenCheckEx(<отдел>, False) аналогичен вызову OpenCheck(<отдел>)
+            Чек, открытый с помощью OpenCheckEx, буферизируется в памяти ole-сервера и передаётся на ЭККА только в момент закрытия чека]]></remarks>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.OpenReturnCheckEx(System.String,System.Boolean)">
+            <summary>
+            открывает фискальный чек для возврата товаров
+            </summary>
+            <param name="department">торговый отдел</param>
+            <param name="use_payment_terminal">разрешает использование терминала безналичной оплаты (см. раздел 5)</param>
+            <returns></returns>
+            <category>печать чеков</category>
+            <seealso cref="M:Resonance.M301ManagerApplication.OpenCheckEx(System.String,System.Boolean)"/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetVirtualPrinterKeyPosition(System.Int32)">
+            <summary>
+            устанавливает положение виртульного ключа ЭККА M304
+            </summary>
+            <param name="p">новое положение ключа: 0/1/2/3/4 - О/Р/X/Z/П</param>
+            <remarks>работает только с ЭККА Мария М304</remarks>
+            <returns></returns>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.AddPayment(System.Int32,System.Int32)">
+            <summary>
+            добавление оплаты в фискальный чек
+            </summary>
+            <param name="sum">сумма</param>
+            <param name="paymentType">форма оплаты (0 - 'готівка', 1 - 'безготівка.1', 2 - 'безготівка.2' и т.д.)</param>
+            <returns></returns>
+            <category>печать чеков</category>        
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.AddDiscount(System.Int32,System.String,System.Int32,System.Int32)">
+            <summary>
+            скидка на общий оборот по чеку (уменьшение суммы оборота по чеку)
+            </summary>
+            <param name="описание">описание скидки</param>
+            <param name="налог1">налоговая ставка или 0 (уменьшает на оборот то указаному налогу в чеке)</param>
+            <param name="налог2">налоговая ставка или 0 (уменьшает на оборот то указаному налогу в чеке)</param>
+            <param name="сумма">сумма скидки</param>
+            <returns></returns>
+            <remarks>Поддерживается в ЭККА 304Т-2, 304Т1-2, 304Т2-2.
+            Функция применяется в чеке реализации/возврата.
+            Вызов AddDiscount аналогичен вызову AdjustTotals(-сумма, 1, описание, налог1, налог2)
+            </remarks>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.OpenAdvanceCheck(System.String)">
+            <summary>
+            Открытие чека “заказа”. Прием авансового платежа.
+            </summary>
+            <param name="отдел">название отдела</param>
+            <category>авансовые платежи</category>
+            <returns></returns>
+            <remarks>Поддерживается в ЭККА 304Т-2, 304Т1-2, 304Т2-2</remarks>
+            <aliases>ОткрытьЧекАвансовогоПлатежа,ОткрытьЧекЗаказа</aliases>
+            <order>1</order>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.OpenAdvanceCompletionCheck(System.String)">
+            <summary>
+            Открытие чека “выполнения заказа”. Расчет по авансовому платежу.
+            </summary>
+            <param name="отдел">название отдела</param>
+            <returns></returns>
+            <category>авансовые платежи</category>
+            <remarks>Поддерживается в ЭККА 304Т-2, 304Т1-2, 304Т2-2</remarks>
+            <aliases>ОткрытьЧекЗавершенияЗаказа,ОткрытьЧекЗавершенияАвансовогоПлатежа</aliases>
+            <order>2</order>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.AdvanceLine(System.String,System.Int32,System.Decimal)">
+            <summary>
+            добавляет строку товара/услуги в чек авансового платежа
+            </summary>
+            <param name="наименование">название товара/услуги</param>
+            <param name="цена">цена</param>
+            <param name="количество">количество в штуках</param>
+            <returns></returns>
+            <category>авансовые платежи</category>
+            <remarks>Поддерживается в ЭККА 304Т-2, 304Т1-2, 304Т2-2.
+            Используется только в авансовых чеках заказа (см.OpenAdvanceCheck)</remarks>        
+            <aliases>СтрокаАвансовогоПлатежа</aliases>
+            <order>10</order>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.PrintAdvanceTotals(System.String)">
+            <summary>
+            Печатает отдельной строкой сумму всех предыдущих позиций авансового чека (см.AdvanceLine)
+            </summary>
+            <param name="дополнительная_информация">дополнительная текстовая информация. Например, дата исполнения</param>
+            <returns></returns>
+            <category>авансовые платежи</category>
+            <remarks>Поддерживается в ЭККА 304Т-2, 304Т1-2, 304Т2-2.
+            Используется только в авансовых чеках заказа (см.OpenAdvanceCheck)</remarks>
+            <aliases>ПечатьИтоговойСуммыЗаказа</aliases>        
+            <order>11</order>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.OpenAdvanceReturnCheck(System.String)">
+            <summary>
+            Открытие чека “возврата аванса”. Расчет по авансовому платежу
+            </summary>
+            <param name="отдел">название отдела</param>
+            <returns></returns>
+            <category>авансовые платежи</category>
+            <remarks>Поддерживается в ЭККА 304Т-2, 304Т1-2, 304Т2-2</remarks>
+            <aliases>ОткрытьЧекВозвратаАванса</aliases>
+            <order>4</order>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.AdjustTotals(System.Int32,System.Int32,System.String,System.Int32,System.Int32)">
+            <summary>
+            изменяет сумму оплаты по чеку и печатает соответствующую информацию в чек
+            </summary>
+            <param name="сумма">сумма (-999999999...+999999999)</param>
+            <param name="тип_операции">1..6</param>
+            <param name="описание">текстовое описание операции</param>
+            <param name="налог1">идентификатор первой схемы налогообложения(1..8) или 0</param>
+            <param name="налог2">идентификатор второй схемы налогообложения(1..8) или 0</param>
+            <returns></returns>
+            <category>авансовые платежи</category>
+            <remarks><![CDATA[Поддерживается в ЭККА 304Т-2, 304Т1-2, 304Т2-2.
+            После выполнения операции сумма чека увеличится/уменьшится на значение, указаное в параметре "сумма"
+            В зависимости от значения параметров "типа_операции" и "сумма", в чеке будет напечатано:
+            если "сумма" > 0:<ul>
+                <li>тип_операции = 1:  (недопустимое значение)</li>
+                <li>тип_операции = 2: "передплата на бонусний рахунок"</li>
+                <li>тип_операции = 3: "подарунковий сертифікат"</li>
+                <li>тип_операции = 4: "передплата на рахунок клубної картки"</li>
+                <li>тип_операции = 5: "аванс" (в чеках авансовых платежей), "попередньо сплачений аванс" (в чеках возврата аванса)</li>
+                <li>тип_операции = 6: недопустимое значение</li>
+            </ul>
+            если "сумма" < 0: <ul>
+                <li>тип_операции = 1: "знижка"</li>
+                <li>тип_операции = 2: "попередньо сплачені бонуси"</li>
+                <li>тип_операции = 3: "подарунковий сертифікат"</li>
+                <li>тип_операции = 4: "оплата з рахунку клубної картки"</li>
+                <li>тип_операции = 5: "попередньо сплачений аванс" (в чеках выполнения заказа)</li>
+                <li>тип_операции = 6: "отримано товарів" (в чеках возврата аванса)</li>
+            </ul>
+            <p>Параметр тип_операции=6 (отримано товарів) допустим только в чеках возврата 
+            аванса (см. OpenAdvanceReturnCheck), параметр тип_операции=5 (аванс) - только в чеках авансовых 
+            платежей (см. OpenAdvanceCheck, OpenAdvanceReturnCheck, OpenAdvanceCompletionCheck), 
+            параметр тип_операции=1 (скидка) может использоваться только с отрицательными суммами.</p>
+            <p>Вместо числовых значений в параметре "тип_операции" можно использовать значения, возвращаемые 
+            следующими свойствами COM-объекта:<ol>
+            <li>Discount, Скидка, Знижка</li>
+            <li>BonusAccount, Bonuses, БонусныйСчёт, БонуснийРахунок, Бонусы, Бонуси</li>
+            <li>GiftCertificate, GiftCard, ПодарочныйСертификат, ПодарунковийСертифікат</li>
+            <li>ClubCard, КлубнаяКарта, КлубнаКартка</li>
+            <li>Advance, Аванс</li>
+            <li>GoodsSold, ПолученоТоваров, ОтриманоТоварів</li>
+            </ol>
+            Примеры: <br/>
+                m304.AdjustTotals(-100, m304.BonusAccount, "№12345", 1); <br/>
+                m304.УчётПлатежа(-100, m304.КлубнаяКарта, "№23456", 1)
+            </p>]]></remarks>
+            <aliases>УчётПлатежа</aliases>
+            <order>100</order>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.AbortCheck">
+            <summary>
+            отменяет чек, открытый командой OpenCheck
+            </summary>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.InitEx(System.Object,System.String,System.String,System.Int32,System.String,System.String)">
+            <summary>
+            устанавливает подключение к ЭККА
+            </summary>
+            <param name="PortName">номер ком-порта</param>
+            <param name="CashierName">имя кассира</param>
+            <param name="EkkaPassword">пароль доступа к ЭККА</param>
+            <param name="ShowStatusDialogs">отображать состояние длительно выполняющихся операций</param>
+            <param name="CallerApplicationName">не используется</param>
+            <param name="RemoteHostName">имя/адрес компьютера в сети</param>
+            <remarks>
+            olemanager2013 не поддерживает работу по сети, потому в качестве параметра RemoteHostName допускается использовать только пустую строку, localhost, 127.0.0.1, имя локальной машины, ip-адрес локальной машины, символ "."
+            </remarks>
+            <returns></returns>
+            <category>установка соединения</category>
+            <order>2</order>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.LockPrinter(System.Int32)">
+            <summary>
+            ничего не делает
+            </summary>
+            <param name="TimeoutInMilliseconds">не используется</param>
+            <returns></returns>
+            <category>установка соединения</category>
+            <order>5</order>
+            <remarks>функция оставлена из соображений обратной совместимости</remarks>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.LowGetNextPendingPrinterMessage(System.Int32)">
+            <summary>
+            возвращает ответ на команду, отправленую через LowSendMessageToPrinter
+            </summary>
+            <param name="TimeoutInMilliseconds">время ожидания ответа в милисекундах</param>
+            <returns>ответ в соответствии с низкоуровневым протоколом ЭККА, или null, если ответ не пришёл в течении времени, указаного в параметре Timeout</returns>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.LowSendMessageToPrinter(System.String)">
+            <summary>
+            отправляет команду низкоуровневого протокола в ЭККА. Список допустимых команд можно найти в документации по протоколу ЭККА "Мария"
+            </summary>
+            <param name="TextMessage">команда протокола ЭККА</param>
+            <returns></returns>
+            <see cref="M:M301Manager.Application.Passthrough"/>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.SetShowPrinterStatus(System.Int32)">
+            <summary>
+            ничего не делает. функция оставлена из соображений обратной совместимости
+            </summary>
+            <param name="ShowStatus">игнорируется</param>
+            <returns></returns>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.UnlockPrinter">
+            <summary>
+            ничего не делает
+            </summary>
+            <returns></returns>
+            <category>установка соединения</category>
+            <order>6</order>
+            <remarks>функция оставлена из соображений обратной совместимости</remarks>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetPrinterConfig">
+            <summary>
+            возвращает общую информации об ЭККА
+            </summary>
+            <returns>ответ ЭККА на команду CONf
+            <![CDATA[
+            Ответ на команду содержит информацию: <c1><c2>...<c19>, где
+            <c1>  - 10  символов  –  последние  10  символов  заводского  номера  (задан  при изготовлении устройства).
+            <c2>  - 10 символов - регистрационный номер (программируется командой 'INSP').
+            <c3>  - 36  символов  -  наименование  и  адрес  предприятия
+            <c4>  -  8  символов  -  текущая  дата  (по  системным  часам  реального  времени)  в формате ггггммдд;
+            <c5>  -  6  символов  -  текущее  время  (по  системным  часам  реального  времени)  в формате ччммсс;
+            <c6>  -  1 символ  -  положение системного ключа
+            <c7>  -  1  символ    -  признак  ожидаемой  команды  создания  документов
+            <c8>  -  1  символ    -  признак  зарегистрированного  кассира  ('0'/'1'  -  "не зарегистриран" / "зарегистрирован").
+            <c9>  -  4 символа   -  идентификатор зарегистрированного кассира (совпадает с 4-мя  символами,  переданными  в  качестве  <п2>  в  последней  успешно исполненной команде 'UPAS').
+            <c10> -  1  символ    -  признак  выполнения  фискального  отчета  с  обнулением (0/1  -  "не  выполнен"/"выполнен")
+            <c11> - 12  символов  -  номер  фискального  отчетного  чека
+            <c12> - 12  символов  -  номер  последнего  успешно  созданного  (или  открытого  по команде OpenCheck) чека.
+            <c13> -  4 символа  - идентификатор последней успешно исполненной команды
+            <c14> -  4 символа  - идентификатор версии ПО ЭККР;
+            <c15> -  8 символов - дата создания версии ПО ЭККР в формате ггггммдд;
+            <c16> - 18 символов  -  текущая информационная строка чека
+            <c17> -  8  символов  -  дата  программирования  валюты  ЭККР  в  формате  ггггммдд
+            <c18> -  1  символ    -  количество  знаков  после  десятичной  точки  в  изображении сумм
+            <c19> -  3  символа   -  сокращенное  наименование  валюты  ЭККР
+            ]]>
+            </returns>
+            <example>1040022500                                              20130606110200831adm?0000000000001000000000001CFISUMTM20050208  ЗABЖДИ PAДI BAM 2013</example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.GetPrinterConfigXML(System.Int32)">
+            <summary>
+            возвращает общую информацию об ЭККА
+            </summary>
+            <param name="RefreshFromPrinter">игнорируется</param>
+            <returns>XML-строка</returns>
+            <example>
+            <![CDATA[
+                <?xml version="1.0"?>
+                <m301_printer_config>
+                    <common SerialNumber="1234567890" FiscalNumber="1111111111" Owner="<владелец>" date="12/14/03" time="22:57:00" KeyPosition="R" MaxArticles="9999"/>
+                        <money date="11/18/03" DecPointPosition="2" name="грн"/>
+                        <taxes>
+                            <tax index="0" date="11/19/03" type="1" value="20.00"/>
+                            <tax index="1" date="11/19/03" type="2" value="30.00"/>
+                            <tax index="2" date="11/19/03" type="1" value="10.00"/>
+                            <tax index="3" date="11/19/03" type="1" value="06.00"/>
+                        </taxes>
+                </m301_printer_config>
+            ]]>
+            </example>
+            <category>Информация</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.FreeTextLine(System.Int32,System.Int32,System.Int32,System.String)">
+            <summary>
+            добавляет строку служебной информации в фискальный чек или служебный документ
+            </summary>
+            <param name="PlaceBeforeFiscalPart">размещать данную строку до(1) или после(0) фискальной части чека</param>
+            <param name="PrintOnJournal">печатать(1) или не печатать(0) данную строку на контрольной ленте</param>
+            <param name="DoubleStrike">стиль текста (0/1/2/3 - обычный/двойной ширины/двойной высоты/двойной ширины и высоты)</param>
+            <param name="TextMessage">текст</param>
+            <returns></returns>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.FreeTextLine(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            добавляет строку служебной информации в фискальный чек или служебный документ
+            </summary>
+            <param name="text">текст</param>
+            <param name="doubleWidth">использовать шрифт двойной ширины</param>
+            <param name="doubleHeight">использовать шрифт двойной высоты</param>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.PrintBarcode(System.String)">
+            <summary>
+            Добавляет строку в открытый документ
+            </summary>
+            <param name="barcode"></param>
+            <returns></returns>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.PrintBarcode(System.String,Resonance.BarcodeFormat,Resonance.BarcodePlacement,System.Boolean)">
+            <summary>
+            Добавляет строку в открытый документ
+            </summary>
+            <param name="barcode"></param>
+            <param name="format"></param>
+            <param name="placement"></param>
+            <param name="print_on_control_stripe"></param>
+            <returns></returns>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.PrintBarcode(System.Object,System.Object,System.Object,System.Object)">
+            <summary>
+            Добавляет штрих-код в открытый документ
+            </summary>
+            <category>Печать чеков</category>
+            <returns></returns>
+            <param name="p1">см. ниже</param>
+            <param name="p2">см. ниже</param>
+            <param name="p3">см. ниже</param>
+            <param name="p4">см. ниже</param>
+            <ignore/>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.PrintSlip(System.String)">
+            <summary>
+            печатает документ "квитанция платёжного терминала" (Slip)
+            </summary>
+            <param name="receipt">содержимое документа</param>
+            <returns></returns>
+            <remarks>выполнение команды возможно только при отсутствии открытого (командами OpenChech/OpenReturnCheck/OpenTextDocument) документа</remarks>
+            <category>печать чеков</category>
+        </member>
+        <member name="M:Resonance.M301ManagerApplication.Resonance#Obsolete#M301Manager#IM301Manager#CutAndBeep(System.Int32,System.Int32)">
+            <summary>
+            Управляет работой обрезчика чековой ленты и звуковым сигналом
+            </summary>
+            <param name="CutterOn">включает(1) или выключает(0) автоматическую обрезку чековой ленты после завершения печати чека</param>
+            <param name="BeepOn">включает(1) или выключает(0) функцию звукового сигнала после завершения печати чека</param>
+            <returns></returns>
+            <category>Настройка параметров</category>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.CheckOnSaleTaxes">
+            <summary>
+            Cумма наложенных налогов по текущему (открытому с помощью OpenCheck) фискальному чеку реализации
+            </summary>
+            <category>печать чеков</category>
+            <remarks>для ЭККА Мария М304Т это значение будет всегда нулевым</remarks>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.CheckReturnOnSaleTaxes">
+            <summary>
+            сумма наложеных налогов по текущему фискальному чеку возврата
+            </summary>
+            <category>печать чеков</category>
+            <remarks>для ЭККА Мария М304Т это значение будет всегда нулевым</remarks>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.CheckReturnSum">
+            <summary>
+            сумма возврата по текущему фискальному чеку возврата без наложенных налогов
+            </summary>
+            <category>печать чеков</category>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.CheckReturnSumm">
+            <summary>
+            сумма возврата по текущему фискальному чеку возврата, без наложенных налогов
+            </summary>
+            <category>печать чеков</category>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.CheckSum">
+            <summary>
+            сумма реализации по текущему фискальному чеку, без наложеных налогов
+            </summary>
+            <category>печать чеков</category>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.CheckSumm">
+            <summary>
+            сумма реализации по текущему фискальному чеку, без наложеных налогов
+            </summary>
+            <category>печать чеков</category>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.LastLineTaxes">
+            <summary>
+            сумма наложеных налогов в последней строке чека
+            </summary>
+            <category>печать чеков</category>        
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.PaymentTerminal">
+            <summary>
+            Строка соединения с платёжным терминалом. Свойство предназначено для переопределения глобальных параметров связи с терминалом
+            <![CDATA[
+            Cтрока соединения имеет вид:
+                1. device=<тип>;port=<порт>
+                2. device=<тип>
+                3. <тип>
+            Параметр <тип> может принимать значения: ingenico, verifone, emulator
+            Параметр <порт> обязателен для терминалов verifone
+            ]]>
+            </summary>
+            <example>
+            <![CDATA[
+            device=ingenico
+            device=verifone;port=COM5
+            ingenico
+            emulator
+            ]]>
+            </example>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.ArticleMode">
+            <summary>
+            режим артикульной таблицы ЭККА
+            </summary>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.Discount">
+            <summary>
+            возвращает константу: 1
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.BonusAccount">
+            <summary>
+            возвращает константу: 2
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.Bonuses">
+            <summary>
+            возвращает константу: 2
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.GiftCertificate">
+            <summary>
+            возвращает константу: 3
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.ClubCard">
+            <summary>
+            возвращает константу: 4
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.Advance">
+            <summary>
+            возвращает константу: 5
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.GoodsSold">
+            <summary>
+            возвращает константу: 6
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.Аванс">
+            <summary>
+            возвращает константу: 5
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.GiftCard">
+            <summary>
+            возвращает константу: 3
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.ПодарочныйСертификат">
+            <summary>
+            возвращает константу: 3
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.ПодарунковийСертифікат">
+            <summary>
+            возвращает константу: 3
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.КлубнаяКарта">
+            <summary>
+            возвращает константу: 4
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.КлубнаКартка">
+            <summary>
+            возвращает константу: 4
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.КлюбнаКартка">
+            <summary>
+            возвращает константу: 4
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.БонусныйСчёт">
+            <summary>
+            возвращает константу: 2
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.Бонусы">
+            <summary>
+            возвращает константу: 2
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.Бонуси">
+            <summary>
+            возвращает константу: 2
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.БонуснийРахунок">
+            <summary>
+            возвращает константу: 2
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.Скидка">
+            <summary>
+            возвращает константу: 1
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.Знижка">
+            <summary>
+            возвращает константу: 1
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.ПолученоТоваров">
+            <summary>
+            возвращает константу: 6
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.ОтриманоТоварів">
+            <summary>
+            возвращает константу: 6
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.ProgrammingModePassword">
+            <summary>
+            не используется
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.RegistrationModePassword">
+            <summary>
+            не используется
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.ReportModePassword">
+            <summary>
+            не используется
+            </summary>
+            <ignore/>
+        </member>
+        <member name="P:Resonance.M301ManagerApplication.Hardware">
+            <summary>
+            Возвращает тип ЭККА (значения: 301 для M301, 304 для M304)
+            </summary>
+        </member>
+        <member name="T:Resonance.M304ManagerApplication">
+            <summary>
+            M304Manager.Application
+            </summary>
+        </member>
+        <member name="M:Resonance.M304ManagerApplication.#ctor(System.String,System.String,System.String)">
+            <summary>
+            устанавливает соединение с ЭККА на указаном порту
+            </summary>
+            <param name="portName"></param>
+        </member>
+        <member name="T:Resonance.Internal.fiscal_check_instant">
+            <summary>
+            чек, который сразу передаётся на марию
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.fiscal_check.CONf">
+            <summary>
+            ответ на команду CONf непосредственно перед открытием чека
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.fiscal_check.COMP">
+            <summary>
+            ответ на команду COMP
+            </summary>
+        </member>
+        <member name="F:Resonance.FiscalLineOptions.Auto">
+            <summary>
+            автоопределение делимости товара (значение по-умолчанию)
+            </summary>
+        </member>
+        <member name="F:Resonance.FiscalLineOptions.Indivisible">
+            <summary>
+            неделимый (штучный) товар
+            </summary>
+        </member>
+        <member name="F:Resonance.FiscalLineOptions.Divisible">
+            <summary>
+            делимый (напр. весовой) товар
+            </summary>
+        </member>
+        <member name="F:Resonance.FiscalLineOptions.HideQuantity">
+            <summary>
+            не печатать на чеке явно единичное количество товара (только если параметр "количество" имеет значение "1")
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.Logo.Convert(System.Drawing.Image,System.Boolean)">
+            <summary>
+            преобразует картинку к такому виду, в котором её можно будет загрузить в ЭККР
+            (уменьшает размер, делает картинку монохромной, (опционально) инвертирует
+            </summary>
+            <param name="image1"></param>
+            <param name="invert"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Resonance.Internal.OnlinePayment.ECRCommXConfigForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.OnlinePayment.ECRCommXConfigForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Resonance.Internal.OnlinePayment.ECRCommXConfigForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:Resonance.Internal.OnlinePayment.VerifoneConfigForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.OnlinePayment.VerifoneConfigForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Resonance.Internal.OnlinePayment.VerifoneConfigForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Resonance.Internal.fiscal_check_deferred">
+            <summary>
+            чек, который буферизируется, а при закрытии целиком отправляется на марию
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.OnlinePayment.ECRCommX.Cancel">
+            <summary>
+            отмена операции, которая находится в процессе выполнения
+            </summary>
+        </member>
+        <member name="F:Resonance.Internal.OnlinePayment.OnlinePaymentForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.OnlinePayment.OnlinePaymentForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Resonance.Internal.OnlinePayment.OnlinePaymentForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.OnlinePayment.TerminalConfig.Load">
+            <summary>
+            возвращает конфигурацию терминала или null, если терминал не настроен
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="F:Resonance.Internal.PPOBusyForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Resonance.Internal.PPOBusyForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Resonance.Internal.PPOBusyForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.DataEncodation.AlphanumericEncoder">
+            <summary>
+            ISO/IEC 18004:2000 Chapter 8.4.3 Alphanumeric Page 21
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.EncoderBase.GetDataBits(System.String)">
+            <summary>
+            Returns the bit representation of input data.
+            </summary>
+            <param name="content"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.EncoderBase.GetModeIndicator">
+            <summary>
+            Returns bit representation of <see cref="P:Gma.QrCodeNet.Encoding.DataEncodation.EncoderBase.Mode"/> value.
+            </summary>
+            <returns></returns>
+            <remarks>See Chapter 8.4 Data encodation, Table 2 — Mode indicators</remarks>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.EncoderBase.GetCharCountIndicator(System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="characterCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.EncoderBase.GetBitCountInCharCountIndicator(System.Int32)">
+            <summary>
+            Defines the length of the Character Count Indicator, 
+            which varies according to themode and the symbol version in use
+            </summary>
+            <returns>Number of bits in Character Count Indicator.</returns>
+            <remarks>
+            See Chapter 8.4 Data encodation, Table 3 — Number of bits in Character Count Indicator.
+            </remarks>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.DataEncodation.AlphanumericEncoder.s_MultiplyFirstChar">
+            <summary>
+            Constant from Chapter 8.4.3 Alphanumeric Mode. P.21
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.AlphanumericEncoder.GetBitCountByGroupLength(System.Int32)">
+            <summary>
+            BitCount from chapter 8.4.3. P22
+            </summary>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.DataEncodation.AlphanumericTable">
+            <summary>
+            Table at chapter 8.4.3. P.21
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.AlphanumericTable.ConvertAlphaNumChar(System.Char)">
+            <summary>
+            Convert char to int value
+            </summary>
+            <param name="inputChar">Alpha Numeric Char</param>
+            <remarks>Table from chapter 8.4.3 P21</remarks>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.CharCountIndicatorTable.GetCharCountIndicatorSet(Gma.QrCodeNet.Encoding.DataEncodation.Mode)">
+            <remarks>ISO/IEC 18004:2000 Table 3 Page 18</remarks>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.CharCountIndicatorTable.GetVersionGroup(System.Int32)">
+            <summary>
+            Used to define length of the Character Count Indicator <see cref="M:Gma.QrCodeNet.Encoding.DataEncodation.CharCountIndicatorTable.GetBitCountInCharCountIndicator(Gma.QrCodeNet.Encoding.DataEncodation.Mode,System.Int32)"/>
+            </summary>
+            <returns>Returns the 0 based index of the row from Chapter 8.4 Data encodation, Table 3 — Number of bits in Character Count Indicator. </returns>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.DataEncodation.DataEncode">
+            <remarks>ISO/IEC 18004:2000 Chapter 8.1 Page 14
+            DataEncode is combination of Data analysis and Data encodation step.
+            Which uses sub functions under several different namespaces</remarks>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.DataEncodation.ECISet.ECIMode">
+            <summary>
+            ISO/IEC 18004:2006 Chapter 6.4.2 Mode indicator = 0111 Page 23
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.ECISet.#ctor(Gma.QrCodeNet.Encoding.DataEncodation.ECISet.AppendOption)">
+            <summary>
+            Initialize ECI Set. 
+            </summary>
+            <param name="option">AppendOption is enum under ECISet
+            Use NameToValue during Encode. ValueToName during Decode</param>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.ECISet.NumOfCodewords(System.Int32)">
+            <remarks>ISO/IEC 18004:2006E ECI Designator Page 24</remarks>
+            <param name="ECIValue">Range: 0 ~ 999999</param>
+            <returns>Number of Codewords(Byte) for ECI Assignment Value</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.ECISet.NumOfAssignmentBits(System.Int32)">
+            <remarks>ISO/IEC 18004:2006E ECI Designator Page 24</remarks>
+            <param name="ECIValue">Range: 0 ~ 999999</param>
+            <returns>Number of bits for ECI Assignment Value</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.ECISet.NumOfECIHeaderBits(System.Int32)">
+            <remarks>ISO/IEC 18004:2006E ECI Designator Page 24</remarks>
+            <param name="ECIValue">Range: 0 ~ 999999</param>
+            <returns>Number of bits for ECI Header</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.ECISet.GetECITable">
+            <returns>ECI table in Dictionary collection</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.ECISet.GetECIHeader(System.String)">
+            <remarks>ISO/IEC 18004:2006 Chapter 6.4.2 Page 24.</remarks>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.DataEncodation.ECISet.ECICodewordsLength">
+            <summary>
+            Length indicator for number of ECI codewords
+            </summary>
+            <remarks>ISO/IEC 18004:2006 Chapter 6.4.2 Page 24.
+            1 codeword length = 0. Any additional codeword add 1 to front. Eg: 3 = 110</remarks>
+            <description>Bits required for each one is:
+            one = 1, two = 2, three = 3</description>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.DataEncodation.EightBitByteEncoder">
+            <summary>
+            EightBitByte is a bit complicate compare to other encoding.
+            It can accept several different encoding table from global ECI table.
+            For different country, default encoding is different. JP use shift_jis, International spec use iso-8859-1
+            China use ASCII which is first part of normal char table. Between 00 to 7E
+            Korean and Thai should have their own default encoding as well. But so far I can not find their specification freely online.
+            QrCode.Net will use international standard which is iso-8859-1 as default encoding. 
+            And use UTF8 as suboption for any string that not belong to any char table or other encoder. 
+            </summary>
+            <remarks>ISO/IEC 18004:2000 Chapter 8.4.4 Page 22</remarks>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.DataEncodation.EightBitByteEncoder.EIGHT_BIT_BYTE_BITCOUNT">
+            <summary>
+            Bitcount, Chapter 8.4.4, P.24
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.EightBitByteEncoder.#ctor(System.String)">
+            <summary>
+            EightBitByte encoder's encoding will change according to different region
+            </summary>
+            <param name="encoding">Default encoding is "iso-8859-1"</param>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.InputRecognition.InputRecognise.Recognise(System.String)">
+            <summary>
+            Use to recognise which mode and encoding name to use for input string. 
+            </summary>
+            <param name="content">input string content</param>
+            <param name="encodingName">Output encoding name</param>
+            <returns>Mode and Encoding name</returns>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.DataEncodation.InputRecognition.ModeEncodeCheck.QUESTION_MARK_CHAR">
+            <summary>
+            Encoding.GetEncoding.GetBytes will transform char to 0x3F if that char not belong to current encoding table. 
+            0x3F is '?'
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.InputRecognition.ModeEncodeCheck.TryEncodeAlphaNum(System.String,System.Int32,System.Int32)">
+            <summary>
+            Check char from startPos for string content. 
+            </summary>
+            <param name="content">input string content</param>
+            <param name="startPos">start check position</param>
+            <returns>-2 Numeric encode, -1 AlphaNum encode, Index of failed check pos</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.InputRecognition.ModeEncodeCheck.TryEncodeEightBitByte(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            Use given encoding to check input string from starting position. If encoding table is suitable solution.
+            it will return -1. Else it will return failed encoding position. 
+            </summary>
+            <param name="content">input string</param>
+            <param name="encodingName">encoding name. Check ECI table</param>
+            <param name="startPos">starting position</param>
+            <returns>-1 if from starting position to end encoding success. Else return fail position</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.InputRecognition.ModeEncodeCheck.TryEncodeKanji(System.String,System.Int32)">
+            <summary>
+            Check input string content. Whether it can apply Kanji encode or not. 
+            </summary>
+            <param name="content">String input content</param>
+            <returns>-1 if it can apply Kanji encode, -2 should use utf8 encode, 0 check for other encode.</returns>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.DataEncodation.KanjiEncoder">
+            <remarks>ISO/IEC 18004:2000 Chapter 8.4.5 Page 23</remarks>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.DataEncodation.KanjiEncoder.KANJI_BITCOUNT">
+            <summary>
+            Bitcount according to ISO/IEC 18004:2000 Kanji mode Page 25
+            </summary>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.DataEncodation.KanjiEncoder.MULTIPLY_FOR_msb">
+            <summary>
+            Multiply value for Most significant byte.
+            Chapter 8.4.5 P.24
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.DataEncodation.KanjiEncoder.ConvertShiftJIS(System.Byte,System.Byte)">
+            <remarks>
+            See Chapter 8.4.5 P.24 Kanji Mode
+            </remarks>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.DataEncodation.NumericEncoder">
+            <remarks>ISO/IEC 18004:2000 Chapter 8.4.2 Page 19</remarks>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.EncodingRegion.BCHCalculator.PosMSB(System.Int32)">
+            <summary>
+            Calculate int length by search for Most significant bit
+            </summary>
+            <param name="num">Input Number</param>
+            <returns>Most significant bit</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.EncodingRegion.BCHCalculator.BinarySearchPos(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Search for right side bit of Most significant bit
+            </summary>
+            <param name="num">input number</param>
+            <param name="lowBoundary">lower boundary. At start should be 0</param>
+            <param name="highBoundary">higher boundary. At start should be 32</param>
+            <returns>Most significant bit - 1</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.EncodingRegion.BCHCalculator.CalculateBCH(System.Int32,System.Int32)">
+            <summary>
+            With input number and polynomial number. Method will calculate BCH value and return
+            </summary>
+            <param name="num">input number</param>
+            <param name="poly">Polynomial number</param>
+            <returns>BCH value</returns>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.EncodingRegion.Codeword">
+            <remarks>ISO/IEC 18004:2000 Chapter 8.7.3 Page 46</remarks>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.EncodingRegion.FormatInformation">
+            <summary>
+            6.9 Format information
+            The Format Information is a 15 bit sequence containing 5 data bits, with 10 error correction bits calculated using the (15, 5) BCH code.
+            </summary>
+            <remarks>ISO/IEC 18004:2000 Chapter 8.9 Page 53</remarks>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.EncodingRegion.FormatInformation.s_FormatInfoPoly">
+            <summary>
+            From Appendix C in JISX0510:2004 (p.65).
+            </summary>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.EncodingRegion.FormatInformation.s_FormatInfoMaskPattern">
+            <summary>
+            From Appendix C in JISX0510:2004 (p.65).
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.EncodingRegion.FormatInformation.EmbedFormatInformation(Gma.QrCodeNet.Encoding.TriStateMatrix,Gma.QrCodeNet.Encoding.ErrorCorrectionLevel,Gma.QrCodeNet.Encoding.Masking.Pattern)">
+            <summary>
+            Embed format information to tristatematrix. 
+            Process combination of create info bits, BCH error correction bits calculation, embed towards matrix. 
+            </summary>
+            <remarks>ISO/IEC 18004:2000 Chapter 8.9 Page 53</remarks>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.EncodingRegion.VersionInformation">
+            <summary>
+            Embed version information for version larger or equal to 7. 
+            </summary>
+            <remarks>ISO/IEC 18004:2000 Chapter 8.10 Page 54</remarks>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.EncodingRegion.VersionInformation.EmbedVersionInformation(Gma.QrCodeNet.Encoding.TriStateMatrix,System.Int32)">
+            <summary>
+            Embed version information to Matrix
+            Only for version greater or equal to 7
+            </summary>
+            <param name="tsMatrix">Matrix</param>
+            <param name="version">version number</param>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ErrorCorrection.ECGenerator.FillECCodewords(Gma.QrCodeNet.Encoding.BitList,Gma.QrCodeNet.Encoding.VersionDetail)">
+            <summary>
+            Generate error correction blocks. Then out put with codewords BitList
+            ISO/IEC 18004/2006 P45, 46. Chapter 6.6 Constructing final message codewords sequence.
+            </summary>
+            <param name="dataCodewords">Datacodewords from DataEncodation.DataEncode</param>
+            <param name="numTotalBytes">Total number of bytes</param>
+            <param name="numDataBytes">Number of data bytes</param>
+            <param name="numECBlocks">Number of Error Correction blocks</param>
+            <returns>codewords BitList contain datacodewords and ECCodewords</returns>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.Masking.Scoring.Penalty1">
+            <summary>
+            ISO/IEC 18004:2000 Chapter 8.8.2 Page 52
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Masking.Scoring.Penalty1.PenaltyCalculate(Gma.QrCodeNet.Encoding.BitMatrix)">
+            <summary>
+            Calculate penalty value for first rule.
+            </summary>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.Masking.Scoring.Penalty2">
+            <summary>
+            ISO/IEC 18004:2000 Chapter 8.8.2 Page 52
+            </summary>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.Masking.Scoring.Penalty3">
+            <summary>
+            ISO/IEC 18004:2000 Chapter 8.8.2 Page 52
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Masking.Scoring.Penalty3.PenaltyCalculate(Gma.QrCodeNet.Encoding.BitMatrix)">
+            <summary>
+            Calculate penalty value for Third rule.
+            </summary>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.Masking.Scoring.Penalty4">
+            <summary>
+            ISO/IEC 18004:2000 Chapter 8.8.2 Page 52
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Masking.Scoring.Penalty4.PenaltyCalculate(Gma.QrCodeNet.Encoding.BitMatrix)">
+            <summary>
+            Calculate penalty value for Fourth rule.
+            Perform O(n) search for available x modules
+            </summary>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.Masking.Scoring.PenaltyFactory">
+            <summary>
+            Description of PenaltyFactory.
+            </summary>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.QrCode">
+            <summary>
+            This class contain two variables. 
+            BitMatrix for QrCode
+            isContainMatrix for indicate whether QrCode contains BitMatrix or not.
+            BitMatrix will equal to null if isContainMatrix is false. 
+            </summary>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.QRCodeConstantVariable">
+            <summary>
+            Contain most of common constant variables. S
+            </summary>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.QRCodeConstantVariable.QRCodePrimitive">
+            <summary>
+            ISO/IEC 18004:2006(E) Page 45 Chapter Generating the error correction codewords
+            Primative Polynomial = Bin 100011101 = Dec 285
+            </summary>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.QRCodeConstantVariable.PadeCodewordsOdd">
+            <summary>
+            0xEC
+            </summary>
+        </member>
+        <member name="F:Gma.QrCodeNet.Encoding.QRCodeConstantVariable.PadeCodewordsEven">
+            <summary>
+            0x11
+            </summary>
+        </member>
+        <member name="P:Gma.QrCodeNet.Encoding.QRCodeConstantVariable.UTF8ByteOrderMark">
+            <summary>
+            URL:http://en.wikipedia.org/wiki/Byte-order_mark
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.QrEncoder.#ctor">
+            <summary>
+            Default QrEncoder will set ErrorCorrectionLevel as M
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.QrEncoder.#ctor(Gma.QrCodeNet.Encoding.ErrorCorrectionLevel)">
+            <summary>
+            QrEncoder with parameter ErrorCorrectionLevel. 
+            </summary>
+            <param name="errorCorrectionLevel"></param>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.QrEncoder.Encode(System.String)">
+            <summary>
+            Encode string content to QrCode matrix
+            </summary>
+            <exception cref="T:Gma.QrCodeNet.Encoding.InputOutOfBoundaryException">
+            This exception for string content is null, empty or too large</exception>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.QrEncoder.TryEncode(System.String,Gma.QrCodeNet.Encoding.QrCode@)">
+            <summary>
+            Try to encode content
+            </summary>
+            <returns>False if input content is empty, null or too large.</returns>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.ReedSolomon.GaloisField256">
+            <summary>
+            Description of GaloisField256.
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.GaloisField256.Exponent(System.Int32)">
+            <returns>
+            Powers of a in GF table. Where a = 2
+            </returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.GaloisField256.Log(System.Int32)">
+            <returns>
+            log ( power of a) in GF table. Where a = 2
+            </returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.GaloisField256.Product(System.Int32,System.Int32)">
+            <returns>
+            Product of two values. 
+            In other words. a multiply b
+            </returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.GaloisField256.Quotient(System.Int32,System.Int32)">
+            <returns>
+            Quotient of two values. 
+            In other words. a devided b
+            </returns>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.ReedSolomon.GeneratorPolynomial">
+            <summary>
+            Description of GeneratorPolynomial.
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.GeneratorPolynomial.#ctor(Gma.QrCodeNet.Encoding.ReedSolomon.GaloisField256)">
+            <summary>
+            After create GeneratorPolynomial. Keep it as long as possible. 
+            Unless QRCode encode is done or no more QRCode need to generate.
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.GeneratorPolynomial.GetGenerator(System.Int32)">
+            <summary>
+            Get generator by degree. (Largest degree for that generator)
+            </summary>
+            <returns>Generator</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.GeneratorPolynomial.BuildGenerator(System.Int32)">
+            <summary>
+            Build Generator if we can not find specific degree of generator from cache
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.Polynomial.GetCoefficient(System.Int32)">
+            <returns>
+            coefficient position. where (coefficient)x^degree
+            </returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.Polynomial.AddOrSubtract(Gma.QrCodeNet.Encoding.ReedSolomon.Polynomial)">
+            <summary>
+            Add another Polynomial to current one
+            </summary>
+            <param name="other">The polynomial need to add or subtract to current one</param>
+            <returns>Result polynomial after add or subtract</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.Polynomial.Multiply(Gma.QrCodeNet.Encoding.ReedSolomon.Polynomial)">
+            <summary>
+            Multiply current Polynomial to anotherone. 
+            </summary>
+            <returns>Result polynomial after multiply</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.Polynomial.MultiplyScalar(System.Int32)">
+            <summary>
+            Multiplay scalar to current polynomial
+            </summary>
+            <returns>result of polynomial after multiply scalar</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.Polynomial.Divide(Gma.QrCodeNet.Encoding.ReedSolomon.Polynomial)">
+            <summary>
+            divide current polynomial by "other"
+            </summary>
+            <returns>Result polynomial after divide</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.ReedSolomonEncoder.Encode(System.Byte[],System.Int32,Gma.QrCodeNet.Encoding.ReedSolomon.GeneratorPolynomial)">
+            <summary>
+            Encode an array of data codeword with GaloisField 256. 
+            </summary>
+            <param name="dataBytes">Array of data codewords for a single block.</param>
+            <param name="numECBytes">Number of error correction codewords for data codewords</param>
+            <param name="generatorPoly">Cached or newly create GeneratorPolynomial</param>
+            <returns>Return error correction codewords array</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.ReedSolomonEncoder.ConvertToIntArray(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Convert data codewords to int array. And add error correction space at end of that array
+            </summary>
+            <param name="dataBytes">data codewords array</param>
+            <param name="dataLength">data codewords length</param>
+            <param name="numECBytes">Num of error correction bytes</param>
+            <returns>Int array for data codewords array follow by error correction space</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.ReedSolomon.ReedSolomonEncoder.ConvertTosByteArray(System.Int32[],System.Int32)">
+            <summary>
+            Reassembly error correction codewords. As Polynomial class will eliminate zero monomial at front. 
+            </summary>
+            <param name="remainder">Remainder byte array after divide. </param>
+            <param name="numECBytes">Error correction codewords length</param>
+            <returns>Error correction codewords</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Terminate.Terminator.TerminateBites(Gma.QrCodeNet.Encoding.BitList,System.Int32,System.Int32)">
+            <summary>
+            This method will create BitList that contain 
+            terminator, padding and pad codewords for given datacodewords.
+            Use it to full fill the data codewords capacity. Thus avoid massive empty bits.
+            </summary>
+            <remarks>ISO/IEC 18004:2006 P. 32 33. 
+            Terminator / Bit stream to codeword conversion</remarks>
+            <param name="baseList">Method will add terminator bits at end of baseList</param>
+            <param name="dataCount">Num of bits for datacodewords without terminator</param>
+            <param name="numTotalDataCodewords">Total number of datacodewords for specific version.
+            Receive it under Version/VersionTable</param>
+            <returns>Bitlist that contain Terminator, padding and padcodewords</returns>
+        </member>
+        <member name="P:Gma.QrCodeNet.Encoding.VersionDetail.MatrixWidth">
+            <summary>
+            Width for current version
+            </summary>
+        </member>
+        <member name="P:Gma.QrCodeNet.Encoding.VersionDetail.ECBlockGroup1">
+            <summary>
+            number of Error correction blocks for group 1
+            </summary>
+        </member>
+        <member name="P:Gma.QrCodeNet.Encoding.VersionDetail.ECBlockGroup2">
+            <summary>
+            Number of error correction blocks for group 2
+            </summary>
+        </member>
+        <member name="P:Gma.QrCodeNet.Encoding.VersionDetail.NumDataBytesGroup1">
+            <summary>
+            Number of data bytes per block for group 1
+            </summary>
+        </member>
+        <member name="P:Gma.QrCodeNet.Encoding.VersionDetail.NumDataBytesGroup2">
+            <summary>
+            Number of data bytes per block for group 2
+            </summary>
+        </member>
+        <member name="P:Gma.QrCodeNet.Encoding.VersionDetail.NumECBytesPerBlock">
+            <summary>
+            Number of error correction bytes per block
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Versions.ErrorCorrectionBlocks.GetECBlocks">
+            <summary>
+            Get Error Correction Blocks
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Versions.ErrorCorrectionBlocks.initialize">
+            <summary>
+            Initialize for NumBlocks and ErrorCorrectionCodewordsPerBlock
+            </summary>
+        </member>
+        <member name="T:Gma.QrCodeNet.Encoding.InputOutOfBoundaryException">
+            <summary>
+            Use this exception for null or empty input string or when input string is too large. 
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Versions.QRCodeVersion.#ctor(System.Int32,System.Int32,Gma.QrCodeNet.Encoding.Versions.ErrorCorrectionBlocks,Gma.QrCodeNet.Encoding.Versions.ErrorCorrectionBlocks,Gma.QrCodeNet.Encoding.Versions.ErrorCorrectionBlocks,Gma.QrCodeNet.Encoding.Versions.ErrorCorrectionBlocks)">
+            <param name="ecblocks1">L</param>
+            <param name="ecblocks2">M</param>
+            <param name="ecblocks3">Q</param>
+            <param name="ecblocks4">H</param>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Versions.QRCodeVersion.GetECBlocksByLevel(Gma.QrCodeNet.Encoding.ErrorCorrectionLevel)">
+            <summary>
+            Get Error Correction Blocks by level
+            </summary>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Versions.VersionControl.InitialSetup(System.Int32,Gma.QrCodeNet.Encoding.DataEncodation.Mode,Gma.QrCodeNet.Encoding.ErrorCorrectionLevel,System.String,System.Nullable{System.Int32})">
+            <summary>
+            Determine which version to use
+            </summary>
+            <param name="dataBitsLength">Number of bits for encoded content</param>
+            <param name="encodingName">Encoding name for EightBitByte</param>
+            <returns>VersionDetail and ECI</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Versions.VersionControl.DynamicSearchIndicator(System.Int32,Gma.QrCodeNet.Encoding.ErrorCorrectionLevel,Gma.QrCodeNet.Encoding.DataEncodation.Mode)">
+            <summary>
+            Decide which version group it belong to
+            </summary>
+            <param name="numBits">number of bits for bitlist where it contain DataBits encode from input content and ECI header</param>
+            <param name="level">Error correction level</param>
+            <param name="mode">Mode</param>
+            <returns>Version group index for VERSION_GROUP</returns>
+        </member>
+        <member name="M:Gma.QrCodeNet.Encoding.Versions.VersionControl.BinarySearch(System.Int32,Gma.QrCodeNet.Encoding.ErrorCorrectionLevel,System.Int32,System.Int32)">
+            <summary>
+            Use number of data bits(header + eci header + data bits from EncoderBase) to search for proper version to use
+            between min and max boundary. 
+            Boundary define by DynamicSearchIndicator method. 
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Gma.QrCodeNet.Encoding.Versions.VersionTable.GetVersionByNum(System.Int32)" -->
+        <!-- Badly formed XML comment ignored for member "M:Gma.QrCodeNet.Encoding.Versions.VersionTable.GetVersionByWidth(System.Int32)" -->
+        <member name="M:Gma.QrCodeNet.Encoding.Versions.VersionTable.initialize">
+            <summary>
+            We only need totalCodeWords, dataCodewords and number of blocks. Other variable can be calculate through
+            equation by given that three variables. 
+            This table try to use original table layout for easier error detection. 
+            </summary>
+            <remarks>ISO/IEC 18004/2006 Tabler 9 Page 38
+            Only include non-micro QRCode</remarks>
+            <remarks>Sorted list</remarks>
+        </member>
+        <member name="T:Resonance.Internal.PrinterMessageQueue">
+            <summary>
+            вспомагательный класс для работы с LowSendMessageToPrinter и LowGetNextPendingPrinterMessage
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.taxes_config.Item(System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="idx">1..8 -> А..З</param>
+            <returns></returns>
+        </member>
+        <member name="P:Resonance.Internal.XML.m301_documents_info2.ПоследнийСлужебныйДокумент1">
+            <summary>
+            номер документа, распечатаного с помощью PRTX
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.XML.m301_documents_info2.ПоследнийСлужебныйДокумент2">
+            <summary>
+            номер последнего документа, распечатаного эккр по собственной инициативе
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.XML.m301_documents_info2.ПоследнийЧек">
+            <summary>
+            большее из чисел ПоследнийЗакрытыйТоварныйЧек и ПоследнийЧекНП
+            </summary>
+        </member>
+        <member name="M:Resonance.КСЕФ.FindFirstXML(System.Object)">
+            <summary>
+            поиск документов в КЛЭФ
+            </summary>
+            <param name="date">дата первого документа</param>
+            <returns>xml-документ или null, если за указаный день не найдено ни одного документа</returns>
+            <remarks>дата может задаваться либо строкой, либо объектом типа VT_DATE</remarks>
+        </member>
+        <member name="M:Resonance.КСЕФ.FindFirstXML(System.DateTime)">
+            <summary>
+            поиск документов в КЛЭФ
+            </summary>
+            <param name="date">дата первого документа</param>
+            <returns>xml-документ или null, если за указаный день не найдено ни одного документа</returns>
+        </member>
+        <member name="M:Resonance.КСЕФ.FindNextXML">
+            <summary>
+            поиск следующего документа в КЛЭФ
+            </summary>
+            <returns>xml-документ или null, если в КЛЭФ больше нету документов</returns>
+            <remarks>каждый вызов FindNextXML будет возвращать следующий элемент КЛЭФ до тех пор, пока не будет достинут конец КЛЭФ</remarks>
+        </member>
+        <member name="M:Resonance.КСЕФ.FindNext">
+            <summary>
+            поиск следующего документа в КЛЭФ
+            </summary>
+            <returns>COM/OLE-объект, представляющий результат разбора ответа на команду FindNextXML</returns>
+        </member>
+        <member name="M:Resonance.КСЕФ.FindFirst(System.DateTime)">
+            <summary>
+            поиск документов в КЛЭФ
+            </summary>
+            <param name="date">дата</param>
+            <returns>COM/OLE-объект, представляющий результат разбора ответа на команду FindFirstXML</returns>
+        </member>
+        <member name="M:Resonance.КСЕФ.Search(System.DateTime,System.DateTime,System.Boolean)">
+            <summary>
+            поиск документов в КЛЭФ
+            </summary>
+            <param name="from">начальная дата/время</param>
+            <param name="to">конечная дата/время</param>
+            <param name="fast">определает поведение в ситуации, когда за дату <paramref name="from"/> не найдено документов (введение этого параметра вызвано спецификой работы команд XMLS/XMLX протокола ЭККА). Значение false - продолжать поиск по далее идущим датам, true - прекратить поиск</param>
+            <returns></returns>
+            <remarks>Обёртка вокруг FindFirstDocument/FindNextDocument, оптимизированая для использования из C#. Метод доступен только из .Net Framework</remarks>
+        </member>
+        <member name="P:Resonance.XMLDocument.RawXML">
+            <summary>
+            содержимое документа в том виде, в котором оно было получено от ЭККА
+            </summary>
+        </member>
+        <member name="P:Resonance.XMLDocument.Id">
+            <summary>
+            внутренний идентификатор документа
+            </summary>
+        </member>
+        <member name="P:Resonance.XMLDocument.Timestamp">
+            <summary>
+            дата/время документа
+            </summary>
+        </member>
+        <member name="P:Resonance.XMLDocument.DocumentType">
+            <summary>
+            тип документа
+            </summary>
+        </member>
+        <member name="T:Resonance.FiscalCheck">
+            <summary>
+            фискальный чек
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalCheck.Item(System.Int32)">
+            <summary>
+            фискальные позиции в чеке
+            </summary>
+            <param name="number">номер фискальной позиции, начиная с 1</param>
+            <returns>фискальная позиция</returns>
+        </member>
+        <member name="P:Resonance.FiscalCheck.Number">
+            <summary>
+            номер фискального чека
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalCheck.Count">
+            <summary>
+            количество фискальных позиций в чеке
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalCheck.ReferencedCheckNumbers">
+            <summary>
+            для возвратного чека: чек, по которому производится возврат
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalCheck.Sum">
+            <summary>
+            сумма чека
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalCheck.Cash">
+            <summary>
+            сумма оплаты наличными
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalCheck.Payments">
+            <summary>
+            оплата по чеку (наличными/безналиными формами оплаты)
+            </summary>
+        </member>
+        <member name="T:Resonance.Payments">
+            <summary>
+            оплата по чеку
+            </summary>
+        </member>
+        <member name="P:Resonance.Payments.Item(System.Int32)">
+            <summary>
+            возвращает сумму оплату по выбраной форме оплаты (0 - наличные) или 0.00, если оплаты не было
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Resonance.FiscalLine">
+            <summary>
+            фискальная позиция в чеке
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalLine.Price">
+            <summary>
+            цена
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalLine.Name">
+            <summary>
+            наименование
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalLine.Code">
+            <summary>
+            код артикула
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalLine.Id">
+            <summary>
+            номер позиции
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalLine.Quantity">
+            <summary>
+            количество товара
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalLine.SumWithoutDiscount">
+            <summary>
+            сумма по позиции без учёта скидки
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalLine.Discount">
+            <summary>
+            сумма скидки (в случае надбавки значение будет отрицательным)
+            </summary>        
+        </member>
+        <member name="P:Resonance.FiscalLine.SumWithDiscount">
+            <summary>
+            сумма с учётом скидки
+            </summary>
+        </member>
+        <member name="P:Resonance.FiscalLine.Sum">
+            <summary>
+            сумма с учётом скидки
+            </summary>
+        </member>
+        <member name="T:Resonance.CashOperationDocument">
+            <summary>
+            документ служебного движения денег в кассе
+            </summary>
+        </member>
+        <member name="P:Resonance.CashOperationDocument.Sum">
+            <summary>
+            сумма
+            </summary>
+        </member>
+        <member name="P:Resonance.ZReportDocument.Number">
+            <summary>
+            номер Z-отчёта
+            </summary>
+        </member>
+        <member name="P:Resonance.ZReportDocument.FiscalCheckCount">
+            <summary>
+            количество фискальных чеков за смену
+            </summary>
+        </member>
+        <member name="P:Resonance.ZReportDocument.SaleTotals">
+            <summary>
+            общий оборот реализации за смену по формам оплаты
+            </summary>
+        </member>
+        <member name="P:Resonance.ZReportDocument.ReturnTotals">
+            <summary>
+            общий оборот возврата за смену по формам оплаты
+            </summary>
+        </member>
+        <member name="T:Resonance.DocumentType">
+            <summary>
+            тип документа
+            </summary>
+        </member>
+        <member name="F:Resonance.DocumentType.Unknown">
+            <summary>
+            неизвестный тип документа
+            </summary>
+        </member>
+        <member name="F:Resonance.DocumentType.FiscalCheck">
+            <summary>
+            фискальный чек реализации
+            </summary>
+        </member>
+        <member name="F:Resonance.DocumentType.FiscalCheck_Return">
+            <summary>
+            фискальный чек возврата
+            </summary>
+        </member>
+        <member name="F:Resonance.DocumentType.ZReportDocument">
+            <summary>
+            Z-отчёт
+            </summary>
+        </member>
+        <member name="F:Resonance.DocumentType.CashInDocument">
+            <summary>
+            документ служебного внесения денег в кассу
+            </summary>
+        </member>
+        <member name="F:Resonance.DocumentType.CashOutDocument">
+            <summary>
+            документ служебного изъятия денег из кассы
+            </summary>
+        </member>
+        <member name="T:Resonance.Internal.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.Properties.Resources.buildtime">
+             <summary>
+               Looks up a localized string similar to 20150203
+            .
+             </summary>
+        </member>
+        <member name="P:Resonance.Internal.Properties.Resources.ID">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.Properties.Resources.loading_16">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.Properties.Resources.loading_gif_animation">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.Properties.Resources.Owner">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+        <member name="P:Resonance.Internal.Properties.Resources.whitelisted">
+            <summary>
+              Looks up a localized string similar to .
+            </summary>
+        </member>
+    </members>
+</doc>

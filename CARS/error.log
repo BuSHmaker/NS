@@ -1,0 +1,2 @@
+12.10.2016 12:31:52 DataSet: quSupplyPlan User:  Message: Key violation.
+Cannot insert duplicate key row in object 'dbo.SupplyPlan' with unique index 'SupplyPlan_YearNo_MonthNo'.

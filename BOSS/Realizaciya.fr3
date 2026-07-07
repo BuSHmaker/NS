@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" DotMatrixReport="False" EngineOptions.MaxMemSize="10000000" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="2047" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38664,5092290857" ReportOptions.Description.Text="" ReportOptions.LastChange="38664,587956088" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C65667403580103546F700330010844617461736574730E010744617461536574071A666D4F7463686574732E66727844535265616C697A61636979610B446174615365744E616D65061066727844535265616C697A616369796100010744617461536574071A666D4F7463686574732E66725544535265616C697A6163696A610B446174615365744E616D65061066725544535265616C697A6163696A610000095661726961626C65730E00055374796C650E00">
+  <TfrxReportPage Name="Page1" Orientation="poLandscape" PaperWidth="297" PaperHeight="210" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" GroupIndex="0" Height="43,14966" Left="0" Top="18,89765" Width="1046,92981">
+      <TfrxMemoView Name="Memo1" GroupIndex="0" Left="90,70872" Top="0" Width="483,77984" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Memo.Text="Отчёт о реализации по филиалам" ParentFont="False"/>
+      <TfrxMemoView Name="Memo11" GroupIndex="0" Left="90,70872" Top="18,45671" Width="483,77984" Height="18,89765" Memo.Text="[title2]"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" GroupIndex="0" Height="18,89765" Left="0" Top="204,09462" Width="1046,92981" ColumnWidth="0" ColumnGap="0" DataSet="frxDSRealizaciya" DataSetName="frxDSRealizaciya" RowCount="0">
+      <TfrxMemoView Name="Memo2" GroupIndex="0" Left="22,67718" Top="-8,0629947163402E-15" Width="68,03154" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="dd.mm.yy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Memo.Text="[frxDSRealizaciya.&#34;DateNakl&#34;]" ParentFont="False"/>
+      <TfrxMemoView Name="Memo5" GroupIndex="0" Left="173,85838" Top="-8,0629947163402E-15" Width="83,14966" Height="18,89765" Frame.Typ="15" HAlign="haRight" Memo.Text="[cell]"/>
+      <TfrxMemoView Name="Memo7" GroupIndex="0" Left="302,3624" Top="-8,0629947163402E-15" Width="83,14966" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" Memo.Text="[ItogoRow]" ParentFont="False"/>
+    </TfrxMasterData>
+    <TfrxHeader Name="Header1" GroupIndex="0" Height="718,1107" Left="22,67718" Top="0" Vertical="True" Width="68,0315400000001"/>
+    <TfrxMasterData Name="MasterData2" GroupIndex="0" Height="718,1107" Left="173,85838" Top="0" Vertical="True" Width="83,1496600000001" ColumnWidth="0" ColumnGap="0" DataSet="frUDSRealizacija" DataSetName="frUDSRealizacija" RowCount="0"/>
+    <TfrxHeader Name="Header2" GroupIndex="0" Height="18,89765" Left="0" Top="162,51979" Width="1046,92981" Stretched="True">
+      <TfrxMemoView Name="Memo3" GroupIndex="0" Left="22,67718" Top="4,16333634234434E-16" Width="68,03154" Height="18,89765" StretchMode="smMaxHeight" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Дата" ParentFont="False"/>
+      <TfrxMemoView Name="Memo4" GroupIndex="0" Left="173,85838" Top="4,16333634234434E-16" Width="83,14966" Height="18,89765" StretchMode="smMaxHeight" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="[PointName]" ParentFont="False"/>
+      <TfrxMemoView Name="Memo6" GroupIndex="0" Left="302,3624" Top="4,16333634234434E-16" Width="83,14966" Height="18,89765" StretchMode="smMaxHeight" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Итого" ParentFont="False"/>
+    </TfrxHeader>
+    <TfrxFooter Name="Footer1" GroupIndex="0" Height="718,1107" Left="298,58287" Top="0" Vertical="True" Width="86,92919"/>
+    <TfrxReportSummary Name="ReportSummary1" GroupIndex="0" Height="22,67718" Left="0" Top="283,46475" Width="1046,92981">
+      <TfrxMemoView Name="Memo8" GroupIndex="0" Left="22,67718" Top="3,77953" Width="68,03154" Height="18,89765" Frame.Typ="15" Memo.Text="Итого:"/>
+      <TfrxMemoView Name="Memo9" GroupIndex="0" Left="173,85838" Top="3,77952999999995" Width="83,14966" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" Memo.Text="[ItogoCol]" ParentFont="False"/>
+      <TfrxMemoView Name="Memo10" GroupIndex="0" Left="302,3624" Top="3,77952999999995" Width="83,14966" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" Memo.Text="[Itogo]" ParentFont="False"/>
+    </TfrxReportSummary>
+  </TfrxReportPage>
+</TfrxReport>

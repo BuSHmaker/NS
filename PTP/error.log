@@ -1,0 +1,28 @@
+17.08.2015 15:14:21 DataSet: quPlanScheduleOfVisits User: Панибратов О.В. Message: General SQL error.
+Cannot insert the value NULL into column 'MonthNo', table 'PTP.dbo.PlanScheduleOfVisits'; column does not allow nulls. INSERT
+fsёу
+18.08.2015 12:45:26 DataSet: quPlanScheduleOfVisitsDetail User: Панибратов О.В. Message: Key violation.
+Cannot insert duplicate key row in object 'dbo.PlanScheduleOfVisitsDetail' with unique index
+General SQL error.
+'PlanScheduleOfVisitsDetail_PlanScs¤о
+07.10.2015 12:42:01 DataSet: quScheduleOfVisits User: Панибратов О.В. Message: General SQL error.
+Cannot insert the value NULL into column 'DayOfWeekNo', table 'PTP.dbo.ScheduleOfVisits'; column does not allow nulls. INSERT
+fsју
+25.12.2015 15:29:38 DataSet: quPlanScheduleOfVisits User: Панибратов О.В. Message: General SQL error.
+Cannot insert the value NULL into column 'EmployeeNo', table 'PTP.dbo.PlanScheduleOfVisits'; column does not allow nulls.
+INSERsёу
+25.12.2015 15:59:12 DataSet: quPlanScheduleOfVisits User: Панибратов О.В. Message: Key violation.
+Cannot insert duplicate key row in object 'dbo.PlanScheduleOfVisits' with unique index
+General SQL error.
+'PlanScheduleOfVisits_YearNo_MonthNo_Empsёу
+25.01.2016 17:30:26 DataSet: quScheduleOfVisitsDetail User: Панибратов О.В. Message: Key violation.
+Cannot insert duplicate key row in object 'dbo.ScheduleOfVisitsDetail' with unique index
+General SQL error.
+'ScheduleOfVisitsDetail_ScheduleOfVisisИп
+13.04.2016 12:02:26 DataSet: quPlanScheduleOfVisitsDetail User: Панибратов О.В. Message: General SQL error.
+Cannot insert the value NULL into column 'PlanTimeSchedule', table 'PTP.dbo.PlanScheduleOfVisitsDetail'; column does not allow
+sdр
+12.10.2016 9:31:50 DataSet: quPlanScheduleOfVisits User: Панибратов О.В. Message: Key violation.
+Cannot insert duplicate key row in object 'dbo.PlanScheduleOfVisits' with unique index
+General SQL error.
+'PlanScheduleOfVisits_YearNo_MonthNo_Empsёу

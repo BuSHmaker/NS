@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" DataSet="frDBOborot" DataSetName="frDBOborot" DotMatrixReport="False" EngineOptions.MaxMemSize="10000000" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="2047" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38686,7129662963" ReportOptions.Description.Text="" ReportOptions.LastChange="38686,7464664236" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C65667403100103546F7003D8000844617461736574730E010744617461536574071466726D4F626F726F742E667244424F626F726F740B446174615365744E616D65060A667244424F626F726F740000095661726961626C65730E00055374796C650E00">
+  <TfrxReportPage Name="Page1" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="400,63018">
+    <TfrxReportTitle Name="ReportTitle1" GroupIndex="0" Height="22,67718" Left="0" Top="18,89765" Width="718,1107">
+      <TfrxMemoView Name="Memo1" GroupIndex="0" Left="321,26005" Top="0" Width="113,3859" Height="18,89765" Memo.Text="Дебет / кредит на"/>
+      <TfrxMemoView Name="Memo2" GroupIndex="0" Left="438,42548" Top="0" Width="120,94496" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="dd.mm.yyyy" DisplayFormat.Kind="fkDateTime" Memo.Text="[Dat]"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" GroupIndex="0" Height="18,89765" Left="0" Top="147,40167" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="frDBOborot" DataSetName="frDBOborot" RowCount="0">
+      <TfrxMemoView Name="Memo3" GroupIndex="0" Left="7,55906" Top="0" Width="279,68522" Height="18,89765" DataField="NamePost" DataSet="frDBOborot" DataSetName="frDBOborot" Frame.Typ="15" Memo.Text="[frDBOborot.&#34;NamePost&#34;]"/>
+      <TfrxMemoView Name="Memo4" GroupIndex="0" Left="287,24428" Top="0" Width="113,3859" Height="18,89765" DataField="OKPO" DataSet="frDBOborot" DataSetName="frDBOborot" Frame.Typ="15" Memo.Text="[frDBOborot.&#34;OKPO&#34;]"/>
+      <TfrxMemoView Name="Memo5" GroupIndex="0" Left="502,67749" Top="0" Width="102,04731" Height="18,89765" DataField="SummaD" DataSet="frDBOborot" DataSetName="frDBOborot" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Frame.Typ="15" HAlign="haRight" Memo.Text="[frDBOborot.&#34;SummaD&#34;]"/>
+      <TfrxMemoView Name="Memo6" GroupIndex="0" Left="400,63018" Top="0" Width="102,04731" Height="18,89765" DataField="SummaD" DataSet="frDBOborot" DataSetName="frDBOborot" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Frame.Typ="15" HAlign="haRight" Memo.Text="[frDBOborot.&#34;SummaD&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageHeader Name="PageHeader1" GroupIndex="0" Height="22,67718" Left="0" Top="64,25201" Width="718,1107">
+      <TfrxMemoView Name="Memo7" GroupIndex="0" Left="7,55906" Top="3,77952999999999" Width="279,68522" Height="18,89765" DataSet="frDBOborot" DataSetName="frDBOborot" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Memo.Text="Партнёр" ParentFont="False"/>
+      <TfrxMemoView Name="Memo8" GroupIndex="0" Left="287,24428" Top="3,77952999999999" Width="113,3859" Height="18,89765" DataSet="frDBOborot" DataSetName="frDBOborot" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Memo.Text="ОКПО" ParentFont="False"/>
+      <TfrxMemoView Name="Memo9" GroupIndex="0" Left="502,67749" Top="3,77952999999999" Width="102,04731" Height="18,89765" DataSet="frDBOborot" DataSetName="frDBOborot" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Memo.Text="Кредит" ParentFont="False"/>
+      <TfrxMemoView Name="Memo10" GroupIndex="0" Left="400,63018" Top="3,77952999999999" Width="102,04731" Height="18,89765" DataSet="frDBOborot" DataSetName="frDBOborot" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Memo.Text="Дебет" ParentFont="False"/>
+    </TfrxPageHeader>
+    <TfrxReportSummary Name="ReportSummary1" GroupIndex="0" Height="22,67718" Left="0" Top="226,7718" Width="718,1107">
+      <TfrxMemoView Name="Memo11" GroupIndex="0" Left="7,55906" Top="0" Width="393,07112" Height="18,89765" Frame.Typ="15" Memo.Text="Итого"/>
+      <TfrxMemoView Name="Memo12" GroupIndex="0" Left="400,63018" Top="0" Width="102,04731" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Frame.Typ="15" HAlign="haRight" Memo.Text="[SD]"/>
+      <TfrxMemoView Name="Memo13" GroupIndex="0" Left="502,67749" Top="0" Width="102,04731" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Frame.Typ="15" HAlign="haRight" Memo.Text="[SK]"/>
+    </TfrxReportSummary>
+  </TfrxReportPage>
+</TfrxReport>

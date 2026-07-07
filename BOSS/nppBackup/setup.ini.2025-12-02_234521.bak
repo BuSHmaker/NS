@@ -1,0 +1,86 @@
+[Options]
+FirmNo=1
+LastPostNo=
+FirmOKPO=37188467
+AppTitle=Bir
+
+;Server=oleg0510
+;Server=berloga
+Server=XEON2
+;server = TNAPP1C-SVR\SQLSERVER2005
+
+;DataBase=UNION_BeerTD
+DataBase=UNION_B2
+;DataBase = Union_FreshTD
+DirName = 
+
+[ActSverki]
+Direktor=
+Glavbuh= 
+
+[TaraAct]
+Titul = 
+Srok =7
+LastSrok =30
+BuhName = 
+
+
+
+[CashRegister]
+CashName=MARIA
+Port=1
+Baud=4800
+[Menu]
+N3=
+N25=
+N28=
+N23=
+N32=
+N13=
+N16=
+N17=
+N18=
+N14=
+N7=
+N8=
+N9=
+N10=
+N11=
+N12=
+N15=
+N30=
+N33=
+N34=
+N35=
+N44=
+N36=
+DemandCurMonth=
+DemandPrevMonth=
+N37=
+N42=
+N46=
+N47=
+MovingCurMonth=
+MovingPrivMonth=
+N48=
+N43=
+N38=
+N39=
+N40=
+N41=
+N1=
+N2=
+N6=
+N4=
+N24=
+N21=
+N22=
+N29=
+N31=
+N5=
+N26=
+N19=
+N20=
+N27=
+N45=
+N49=

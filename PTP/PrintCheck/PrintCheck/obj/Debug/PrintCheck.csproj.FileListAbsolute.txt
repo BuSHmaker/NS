@@ -1,0 +1,3 @@
+d:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\bin\Debug\PrintCheck.exe.config
+d:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\obj\Debug\PrintCheck.exe
+d:\SOURCE\MySourse\NS\PrintCheck\PrintCheck\obj\Debug\PrintCheck.pdb

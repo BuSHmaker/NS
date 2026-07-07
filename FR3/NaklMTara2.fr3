@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" DotMatrixReport="False" EngineOptions.MaxMemSize="10000000" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="2047" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38727,5141365509" ReportOptions.Description.Text="" ReportOptions.LastChange="38743,733731169" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C65667403900003546F700340010844617461736574730E010744617461536574071A666D4E616B6C4D546172612E66727844425072696E74546172610B446174615365744E616D65060E66727844425072696E74546172610000095661726961626C65730E00055374796C650E00">
+  <TfrxReportPage Name="Page1" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" GroupIndex="0" Height="22,67718" Left="0" Top="18,89765" Width="718,1107">
+      <TfrxMemoView Name="Memo1" GroupIndex="0" Left="15,11812" Top="3,77953" Width="317,48052" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Memo.Text="Межскладские накладные по таре" ParentFont="False"/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" GroupIndex="0" Height="22,67718" Left="0" Top="64,25201" Width="718,1107">
+      <TfrxMemoView Name="Memo4" GroupIndex="0" Left="3,77953" Top="3,77952999999999" Width="257,00804" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Наименование" ParentFont="False"/>
+      <TfrxMemoView Name="Memo5" GroupIndex="0" Left="260,78757" Top="3,77952999999999" Width="143,62214" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Кол-во" ParentFont="False"/>
+      <TfrxMemoView Name="Memo6" GroupIndex="0" Left="404,40971" Top="3,77952999999999" Width="109,60637" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Сумма" ParentFont="False"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData1" GroupIndex="0" Height="18,89765" Left="0" Top="147,40167" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="frxDBPrintTara" DataSetName="frxDBPrintTara" RowCount="0">
+      <TfrxMemoView Name="Memo10" GroupIndex="0" Left="3,77953" Top="0" Width="257,00804" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Memo.Text="[frxDBPrintTara.&#34;NameTara&#34;]" ParentFont="False"/>
+      <TfrxMemoView Name="Memo11" GroupIndex="0" Left="260,78757" Top="0" Width="143,62214" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" HAlign="haRight" Memo.Text="[frxDBPrintTara.&#34;Kol&#34;] " ParentFont="False"/>
+      <TfrxMemoView Name="Memo12" GroupIndex="0" Left="404,40971" Top="0" Width="109,60637" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" HAlign="haRight" Memo.Text="[frxDBPrintTara.&#34;Summa&#34;] " ParentFont="False"/>
+    </TfrxMasterData>
+    <TfrxReportSummary Name="ReportSummary1" GroupIndex="0" Height="18,89765" Left="0" Top="226,7718" Width="718,1107">
+      <TfrxMemoView Name="Memo14" GroupIndex="0" Left="0" Top="0" Width="260,78757" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" Memo.Text="Итого" ParentFont="False"/>
+      <TfrxSysMemoView Name="SysMemo1" GroupIndex="0" Left="260,78757" Top="0" Width="143,62214" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" Memo.Text="[SUM(&#60;frxDBPrintTara.&#34;Kol&#34;&#62;,MasterData1)] " ParentFont="False"/>
+      <TfrxSysMemoView Name="SysMemo2" GroupIndex="0" Left="404,40971" Top="0" Width="109,60637" Height="18,89765" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haRight" Memo.Text="[SUM(&#60;frxDBPrintTara.&#34;Summa&#34;&#62;,MasterData1)] " ParentFont="False"/>
+    </TfrxReportSummary>
+  </TfrxReportPage>
+</TfrxReport>

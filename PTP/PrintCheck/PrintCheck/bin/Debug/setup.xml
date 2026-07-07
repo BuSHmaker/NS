@@ -1,0 +1,47 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="Connect">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="ParName" type="xs:string" />
+                <xs:element name="ParValue" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="Fiscal">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="ParName" type="xs:string" />
+                <xs:element name="ParValue" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+      <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+        <xs:selector xpath=".//Connect" />
+        <xs:field xpath="ParName" />
+      </xs:unique>
+      <xs:unique name="Fiscal_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+        <xs:selector xpath=".//Fiscal" />
+        <xs:field xpath="ParName" />
+      </xs:unique>
+    </xs:element>
+  </xs:schema>
+  <Connect>
+    <ParName>Server</ParName>
+    <ParValue>panibratov\sql2005</ParValue>
+  </Connect>
+  <Connect>
+    <ParName>DataBaseName</ParName>
+    <ParValue>BEER_KH</ParValue>
+  </Connect>
+  <Fiscal>
+    <ParName>Port</ParName>
+    <ParValue>1</ParValue>
+  </Fiscal>
+</NewDataSet>

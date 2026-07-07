@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" Version="3.20" DotMatrixReport="True" EngineOptions.MaxMemSize="10000000" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="2047" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38590,7818013889" ReportOptions.Description.Text="" ReportOptions.LastChange="39340,460871169" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C65667403500103546F70023008446174617365747301010C3700000020446174615365743D22667244426473526173686F642220446174615365744E616D653D22667244426473526173686F64436865636B2200010C3F00000020446174615365743D22667244426473526173686F64546172612220446174615365744E616D653D22667244426473526173686F6454617261436865636B220000095661726961626C65730100055374796C650100">
+  <TfrxDMPPage Name="Page1" PaperWidth="210,819863845505" PaperHeight="296,862308276426" PaperSize="9" LeftMargin="2,53999835958439" RightMargin="2,53999835958439" TopMargin="4,49791376176403" BottomMargin="4,49791376176403" ColumnWidth="0" ColumnPositions.Text="" PrintIfEmpty="False" HGuides.Text="" VGuides.Text="" FontStyle="0">
+    <TfrxReportTitle Name="ReportTitle1" Height="119" Left="0" Top="17" Width="777,6">
+      <TfrxDMPMemoView Name="DMPMemo1" Left="19,2" Top="0" Width="134,4" Height="17" Text="Подразделение"/>
+      <TfrxDMPMemoView Name="DMPMemo2" Left="172,8" Top="0" Width="355,2" Height="17" Text="[PointName]"/>
+      <TfrxDMPMemoView Name="DMPMemo3" Left="19,2" Top="34" Width="48" Height="17" HAlign="haRight" Text="[Stars]"/>
+      <TfrxDMPMemoView Name="DMPMemo4" Left="76,8" Top="34" Width="144" Height="17" Text="Чек на склад № "/>
+      <TfrxDMPMemoView Name="DMPMemo5" Left="230,4" Top="34" Width="67,2" Height="17" HAlign="haRight" Text="[Nom]"/>
+      <TfrxDMPMemoView Name="DMPMemo6" Left="307,2" Top="34" Width="28,8" Height="17" Text="от"/>
+      <TfrxDMPMemoView Name="DMPMemo7" Left="336" Top="34" Width="96" Height="17" Text="[DateNakl]"/>
+      <TfrxDMPMemoView Name="DMPMemo8" Left="556,8" Top="0" Width="192" Height="17" Text="[CurrentDateTime]"/>
+      <TfrxDMPMemoView Name="DMPMemo9" Left="556,8" Top="34" Width="96" Height="17" Text="[ServiceName]"/>
+      <TfrxDMPMemoView Name="DMPMemo10" Left="76,8" Top="51" Width="96" Height="17" Text="Получатель"/>
+      <TfrxDMPMemoView Name="DMPMemo11" Left="182,4" Top="51" Width="374,4" Height="17" Text="[NameLong]"/>
+      <TfrxDMPMemoView Name="DMPMemo12" Left="76,8" Top="68" Width="96" Height="17" Text="Адрес"/>
+      <TfrxDMPMemoView Name="DMPMemo13" Left="182,4" Top="68" Width="441,6" Height="51" Text="[Address]"/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" Height="68" Left="0" Top="153" Width="777,6">
+      <TfrxDMPMemoView Name="DMPMemo14" Left="0" Top="17" Width="19,2" Height="34" Frame.Typ="13" HAlign="haCenter" VAlign="vaCenter" Text="№"/>
+      <TfrxDMPMemoView Name="DMPMemo17" Left="28,8" Top="17" Width="278,4" Height="34" Frame.Typ="13" HAlign="haCenter" VAlign="vaCenter" Text="Наименование товара/тары"/>
+      <TfrxDMPMemoView Name="DMPMemo18" Left="316,8" Top="17" Width="115,2" Height="34" Frame.Typ="13" HAlign="haCenter" VAlign="vaCenter" Text="Произ-ль"/>
+      <TfrxDMPMemoView Name="DMPMemo19" Left="441,6" Top="17" Width="57,6" Height="34" Frame.Typ="13" HAlign="haCenter" VAlign="vaCenter" Text="Единиц"/>
+      <TfrxDMPMemoView Name="DMPMemo20" Left="508,8" Top="17" Width="57,6" Height="34" Frame.Typ="13" HAlign="haCenter" VAlign="vaCenter" Text="Цена"/>
+      <TfrxDMPMemoView Name="DMPMemo21" Left="576" Top="17" Width="57,6" Height="34" Frame.Typ="13" HAlign="haCenter" VAlign="vaCenter" Text="Упако-&#13;&#10;вок"/>
+      <TfrxDMPMemoView Name="DMPMemo22" Left="643,2" Top="17" Width="124,8" Height="34" Frame.Typ="15" HAlign="haCenter" VAlign="vaCenter" Text="Штрих-код"/>
+    </TfrxPageHeader>
+    <TfrxGroupHeader Name="GroupHeader1" Height="51" Left="0" Top="255" Width="777,6" Condition="frDBdsRashodCheck.&#34;SkladNo&#34;" Stretched="True">
+      <TfrxDMPMemoView Name="DMPMemo23" Left="0" Top="17" Width="163,2" Height="17" StretchMode="smMaxHeight" Frame.Typ="13" Text="[frDBdsRashodCheck.&#34;SkladName&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo24" Left="192" Top="17" Width="57,6" Height="17" StretchMode="smMaxHeight" Frame.Typ="12" Text="[Nom]"/>
+      <TfrxDMPMemoView Name="DMPMemo25" Left="259,2" Top="17" Width="28,8" Height="17" StretchMode="smMaxHeight" Frame.Typ="12" Text="от"/>
+      <TfrxDMPMemoView Name="DMPMemo26" Left="172,8" Top="17" Width="9,6" Height="17" StretchMode="smMaxHeight" Frame.Typ="12" Text="№"/>
+      <TfrxDMPMemoView Name="DMPMemo27" Left="297,6" Top="17" Width="76,8" Height="17" StretchMode="smMaxHeight" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="dd.mm.yy" DisplayFormat.Kind="fkDateTime" Frame.Typ="14" Text="[DateNakl]"/>
+      <TfrxDMPMemoView Name="DMPMemo28" Left="384" Top="17" Width="182,4" Height="17" StretchMode="smMaxHeight" Frame.Typ="14" Text="[NameLong]"/>
+      <TfrxDMPMemoView Name="DMPMemo29" Left="576" Top="17" Width="192" Height="17" StretchMode="smMaxHeight" Frame.Typ="14" Text="[Address]"/>
+    </TfrxGroupHeader>
+    <TfrxMasterData Name="MasterData1" Height="17" Left="0" Top="323" Width="777,6" ColumnWidth="0" ColumnGap="0" DataSet="frDBdsRashod" DataSetName="frDBdsRashodCheck" RowCount="0" Stretched="True">
+      <TfrxDMPMemoView Name="DMPMemo30" Left="0" Top="0" Width="19,2" Height="17" StretchMode="smMaxHeight" Frame.Typ="3" HAlign="haRight" Text="[LINE#]"/>
+      <TfrxDMPMemoView Name="DMPMemo33" Left="28,8" Top="0" Width="278,4" Height="17" StretchMode="smMaxHeight" Frame.Typ="2" Text="[TovarTara]"/>
+      <TfrxDMPMemoView Name="DMPMemo34" Left="316,8" Top="0" Width="115,2" Height="17" StretchMode="smMaxHeight" Frame.Typ="2" Text="[frDBdsRashodCheck.&#34;CompanyName&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo35" Left="441,6" Top="0" Width="57,6" Height="17" StretchMode="smMaxHeight" Frame.Typ="2" HAlign="haRight" Text="[frDBdsRashodCheck.&#34;Kol&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo36" Left="508,8" Top="0" Width="57,6" Height="17" StretchMode="smMaxHeight" Frame.Typ="2" HAlign="haRight" Text="[frDBdsRashodCheck.&#34;PriceOut&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo37" Left="576" Top="0" Width="57,6" Height="17" StretchMode="smMaxHeight" Frame.Typ="2" Text="[KolPak]"/>
+      <TfrxDMPMemoView Name="DMPMemo38" Left="643,2" Top="0" Width="124,8" Height="17" StretchMode="smMaxHeight" Frame.Typ="2" Text="[frDBdsRashodCheck.&#34;BarCode&#34;]"/>
+    </TfrxMasterData>
+    <TfrxFooter Name="Footer1" Height="51" Left="0" Top="357" Width="777,6">
+      <TfrxDMPMemoView Name="DMPMemo39" Left="0" Top="17" Width="432" Height="17" Frame.Typ="15" HAlign="haRight" Text="Итого:"/>
+      <TfrxDMPMemoView Name="DMPMemo40" Left="441,6" Top="17" Width="124,8" Height="17" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Frame.Typ="14" HAlign="haRight" Text="[SUM(&#60;frDBdsRashodCheck.&#34;Kol&#34;&#62;*&#60;frDBdsRashodCheck.&#34;PriceOut&#34;&#62;,MasterData1)]"/>
+      <TfrxDMPMemoView Name="DMPMemo63" Left="576" Top="17" Width="192" Height="17" Frame.Typ="14" HAlign="haRight" Text=""/>
+    </TfrxFooter>
+    <TfrxReportSummary Name="ReportSummary1" Height="306" Left="0" Top="442" Width="777,6">
+      <TfrxDMPMemoView Name="DMPMemo41" Left="0" Top="0" Width="777,6" Height="17" Frame.Typ="4" Text=" "/>
+      <TfrxDMPMemoView Name="DMPMemo42" Left="288" Top="17" Width="144" Height="17" HAlign="haRight" Text="Кол-во единиц"/>
+      <TfrxDMPMemoView Name="DMPMemo43" Left="441,6" Top="17" Width="105,6" Height="17" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" HAlign="haRight" Text="[SUM(&#60;frDBdsRashodCheck.&#34;Kol&#34;&#62;,MasterData1)]"/>
+      <TfrxDMPMemoView Name="DMPMemo44" Left="288" Top="51" Width="144" Height="17" HAlign="haRight" Text="Сумма"/>
+      <TfrxDMPMemoView Name="DMPMemo45" Left="441,6" Top="51" Width="105,6" Height="17" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" HAlign="haRight" Text="[Summa]"/>
+      <TfrxDMPMemoView Name="DMPMemo46" Left="288" Top="85" Width="144" Height="17" HAlign="haRight" Text="К оплате"/>
+      <TfrxDMPMemoView Name="DMPMemo47" Left="441,6" Top="85" Width="105,6" Height="17" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" HAlign="haRight" Text="[SummaDolg]"/>
+      <TfrxDMPMemoView Name="DMPMemo48" Left="633,6" Top="34" Width="105,6" Height="17" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" HAlign="haRight" Text="[AllWeight]"/>
+      <TfrxDMPMemoView Name="DMPMemo49" Left="585,6" Top="34" Width="38,4" Height="17" HAlign="haRight" Text="Вес"/>
+      <TfrxDMPMemoView Name="DMPMemo50" Left="624" Top="85" Width="96" Height="51" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Frame.Typ="15" HAlign="haCenter" VAlign="vaCenter" Text="[AllKolPak]"/>
+      <TfrxDMPMemoView Name="DMPMemo51" Left="28,8" Top="153" Width="288" Height="34" Text="Разрешил ___________________"/>
+      <TfrxDMPMemoView Name="DMPMemo52" Left="28,8" Top="204" Width="326,4" Height="34" Text="Собрал ________ _________________"/>
+      <TfrxDMPMemoView Name="DMPMemo53" Left="393,6" Top="153" Width="355,2" Height="34" Text="Принял к доставке ___________________"/>
+      <TfrxDMPMemoView Name="DMPMemo54" Left="393,6" Top="204" Width="374,4" Height="34" Text="Контроллер ________ _________________"/>
+      <TfrxDMPMemoView Name="DMPMemo15" Left="96" Top="238" Width="259,2" Height="17" Text="________ _________________"/>
+      <TfrxDMPMemoView Name="DMPMemo16" Left="96" Top="272" Width="259,2" Height="17" Text="________ _________________"/>
+    </TfrxReportSummary>
+    <TfrxPageFooter Name="PageFooter1" Height="17" Left="0" Top="765" Width="777,6">
+      <TfrxDMPMemoView Name="DMPMemo55" Left="681,6" Top="0" Width="96" Height="17" HAlign="haRight" Text="[Page#]"/>
+    </TfrxPageFooter>
+  </TfrxDMPPage>
+  <TfrxDMPPage Name="Page2" PaperWidth="210,819863845505" PaperHeight="296,862308276426" PaperSize="9" LeftMargin="2,53999835958439" RightMargin="2,53999835958439" TopMargin="4,49791376176403" BottomMargin="4,49791376176403" ColumnWidth="0" ColumnPositions.Text="" PrintIfEmpty="False" PrintOnPreviousPage="True" HGuides.Text="" VGuides.Text="" FontStyle="0">
+    <TfrxGroupHeader Name="GroupHeader2" Height="68" Left="0" Top="17" Width="777,6" Condition="frDBdsRashodTaraCheck.&#34;GR&#34;">
+      <TfrxDMPMemoView Name="DMPMemo56" Left="0" Top="0" Width="662,4" Height="17" Text="[NameLong]"/>
+      <TfrxDMPMemoView Name="DMPMemo58" Left="0" Top="34" Width="220,8" Height="17" Frame.Typ="13" HAlign="haCenter" VAlign="vaCenter" Text="Наименование"/>
+      <TfrxDMPMemoView Name="DMPMemo59" Left="230,4" Top="34" Width="124,8" Height="17" Frame.Typ="13" HAlign="haCenter" VAlign="vaCenter" Text="Кол-во"/>
+      <TfrxDMPMemoView Name="DMPMemo60" Left="364,8" Top="34" Width="124,8" Height="17" Frame.Typ="15" HAlign="haCenter" VAlign="vaCenter" Text="Цена"/>
+    </TfrxGroupHeader>
+    <TfrxMasterData Name="MasterData2" Height="17" Left="0" Top="102" Width="777,6" ColumnWidth="0" ColumnGap="0" DataSet="frDBdsRashodTara" DataSetName="frDBdsRashodTaraCheck" RowCount="0" Stretched="True">
+      <TfrxDMPMemoView Name="DMPMemo57" Left="0" Top="0" Width="220,8" Height="17" Text="[frDBdsRashodTaraCheck.&#34;NameTara&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo61" Left="220,8" Top="0" Width="134,4" Height="17" StretchMode="smMaxHeight" HAlign="haRight" Text="[frDBdsRashodTaraCheck.&#34;Kol&#34;]"/>
+      <TfrxDMPMemoView Name="DMPMemo62" Left="355,2" Top="0" Width="134,4" Height="17" StretchMode="smMaxHeight" HAlign="haRight" Text="[frDBdsRashodTaraCheck.&#34;Price&#34;]"/>
+    </TfrxMasterData>
+  </TfrxDMPPage>
+</TfrxReport>

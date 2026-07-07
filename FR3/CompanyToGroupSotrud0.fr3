@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" DotMatrixReport="False" EngineOptions.MaxMemSize="10000000" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="2047" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" ReportOptions.CreateDate="38727,5227091435" ReportOptions.Description.Text="" ReportOptions.LastChange="38727,6999160532" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C65667403F00003546F7003E8000844617461736574730E0107446174615365740718666D4564697447726F7570536F747275642E6672784442310B446174615365744E616D650606667278444231000107446174615365740718666D4564697447726F7570536F747275642E6672784442320B446174615365744E616D6506066672784442320000095661726961626C65730E00055374796C650E00">
+  <TfrxReportPage Name="Page1" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" GroupIndex="0" Height="22,67718" Left="0" Top="18,89765" Width="718,1107">
+      <TfrxMemoView Name="Memo1" GroupIndex="0" Left="11,33859" Top="0" Width="619,84292" Height="18,89765" Memo.Text="Брэнды закрепленные за [frxDB2.&#34;GroupSotrudName&#34;]"/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" GroupIndex="0" Height="22,67718" Left="0" Top="64,25201" Width="718,1107">
+      <TfrxMemoView Name="Memo2" GroupIndex="0" Left="11,33859" Top="3,77953" Width="68,03154" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="№п/п" ParentFont="False"/>
+      <TfrxMemoView Name="Memo3" GroupIndex="0" Left="79,37013" Top="3,77953" Width="94,48825" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Код" ParentFont="False"/>
+      <TfrxMemoView Name="Memo4" GroupIndex="0" Left="173,85838" Top="3,77953" Width="517,79561" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" Memo.Text="Наименование" ParentFont="False"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData1" GroupIndex="0" Height="18,89765" Left="0" Top="147,40167" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="fmEditGroupSotrud.frxDB1" DataSetName="frxDB1" RowCount="0">
+      <TfrxMemoView Name="Memo5" GroupIndex="0" Left="11,33859" Top="0" Width="68,03154" Height="18,89765" Frame.Typ="15" HAlign="haRight" Memo.Text="[Line#]"/>
+      <TfrxMemoView Name="Memo6" GroupIndex="0" Left="79,37013" Top="0" Width="94,48825" Height="18,89765" Frame.Typ="15" HAlign="haRight" Memo.Text="[frxDB1.&#34;CompanyNo&#34;]"/>
+      <TfrxMemoView Name="Memo7" GroupIndex="0" Left="173,85838" Top="0" Width="517,79561" Height="18,89765" Frame.Typ="15" Memo.Text="[frxDB1.&#34;CompanyName&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>
