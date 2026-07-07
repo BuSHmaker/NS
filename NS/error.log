@@ -1,0 +1,15 @@
+14.01.2015 11:49:05 DataSet: quTPPlan User:  Message: General SQL error.
+Cannot insert the value NULL into column 'PrevEndData', table 'BIR_KH.dbo.TPPlan'; column does not allow nulls. INSERT fails.
+28.04.2017 12:19:11 DataSet: quTPPlan User:  Message: General SQL error.
+Cannot insert the value NULL into column 'PrevBeginData', table 'BEER_KH.dbo.TPPlan'; column does not allow nulls. INSERT
+failss,ó
+16.06.2017 15:16:21 DataSet: quTPPlan User:  Message: Key violation.
+Cannot insert duplicate key row in object 'dbo.TPPlan' with unique index 'IDX_TPPlan_MonthNo_YearNo'.
+16.06.2017 15:16:24 DataSet: quTPPlan User:  Message: Key violation.
+Cannot insert duplicate key row in object 'dbo.TPPlan' with unique index 'IDX_TPPlan_MonthNo_YearNo'.
+02.06.2020 00:02:24 DataSet: quTPPlan User:  Message: General SQL error.
+Cannot insert the value NULL into column 'PrevBeginData', table 'B2_KH.dbo.TPPlan'; column does not allow nulls. INSERT fails.
+02.06.2020 00:02:59 DataSet: quTPPlan User:  Message: General SQL error.
+Cannot insert the value NULL into column 'PrevBeginData', table 'B2_KH.dbo.TPPlan'; column does not allow nulls. INSERT fails.
+02.06.2020 00:03:23 DataSet: quTPPlan User:  Message: Key violation.
+Cannot insert duplicate key row in object 'dbo.TPPlan' with unique index 'IDX_TPPlan_MonthNo_YearNo'. The duplicate key value

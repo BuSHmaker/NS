@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" Version="3.20" DotMatrixReport="False" EngineOptions.MaxMemSize="10000000" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="2047" PreviewOptions.Zoom="1" PrintOptions.Printer="�� ���������" ReportOptions.CreateDate="42530,6783751389" ReportOptions.Description.Text="" ReportOptions.LastChange="42530,6783751389" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." PropData="044C65667403A00003546F7003B00008446174617365747301010C2400000020446174615365743D2266723344622220446174615365744E616D653D226672334462220000095661726961626C65730100055374796C650100">
+  <TfrxReportPage Name="Page1" Orientation="poLandscape" PaperWidth="296,968333333333" PaperHeight="209,973333333333" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" Height="50" Left="0" Top="0" Width="0">
+      <TfrxMemoView Name="Memo1" Align="baWidth" Left="0" Top="0" Width="0" Height="20" Text="Остатки по клиенту"/>
+      <TfrxMemoView Name="Memo2" Align="baWidth" Left="0" Top="20" Width="0" Height="20" Text=""/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" Height="18" Left="0" Top="100" Width="0" Stretched="True">
+      <TfrxMemoView Name="Memo3" Left="0" Top="0" Width="34" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="Код"/>
+      <TfrxMemoView Name="Memo6" Left="34" Top="0" Width="304" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="Наименование"/>
+      <TfrxMemoView Name="Memo9" Left="338" Top="0" Width="124" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="Бренд"/>
+      <TfrxMemoView Name="Memo12" Left="462" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="20.05.15 15:29|Остаток"/>
+      <TfrxMemoView Name="Memo15" Left="526" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="27.05.15 16:56|Остаток"/>
+      <TfrxMemoView Name="Memo18" Left="590" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="27.05.15 16:59|Остаток"/>
+      <TfrxMemoView Name="Memo21" Left="654" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="17.06.15 14:59|Остаток"/>
+      <TfrxMemoView Name="Memo24" Left="718" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="24.06.15 14:02|Остаток"/>
+      <TfrxMemoView Name="Memo27" Left="782" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="19.08.15 14:05|Остаток"/>
+      <TfrxMemoView Name="Memo30" Left="846" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="16.10.15 16:53|Остаток"/>
+      <TfrxMemoView Name="Memo33" Left="910" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="05.11.15 13:55|Остаток"/>
+      <TfrxMemoView Name="Memo36" Left="974" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="11.12.15 17:02|Остаток"/>
+      <TfrxMemoView Name="Memo39" Left="1038" Top="0" Width="64" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="15.01.16 15:56|Остаток"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData1" Height="18" Left="0" Top="168" Width="0" ColumnWidth="0" ColumnGap="0" DataSet="fr3Db" DataSetName="fr3Db" RowCount="0">
+      <TfrxMemoView Name="Memo4" Left="0" Top="0" Width="34" Height="18" DataField="TovarNo" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo5" Left="0" Top="0" Width="34" Height="18" DataField="TovarNo" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo7" Left="34" Top="0" Width="304" Height="18" DataField="NameTovar" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo8" Left="34" Top="0" Width="304" Height="18" DataField="NameTovar" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo10" Left="338" Top="0" Width="124" Height="18" DataField="CompanyName" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo11" Left="338" Top="0" Width="124" Height="18" DataField="CompanyName" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" Text=""/>
+      <TfrxMemoView Name="Memo13" Left="462" Top="0" Width="64" Height="18" DataField="Ost_20.05.15 15:29" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo14" Left="462" Top="0" Width="64" Height="18" DataField="Ost_20.05.15 15:29" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo16" Left="526" Top="0" Width="64" Height="18" DataField="Ost_27.05.15 16:56" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo17" Left="526" Top="0" Width="64" Height="18" DataField="Ost_27.05.15 16:56" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo19" Left="590" Top="0" Width="64" Height="18" DataField="Ost_27.05.15 16:59" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo20" Left="590" Top="0" Width="64" Height="18" DataField="Ost_27.05.15 16:59" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo22" Left="654" Top="0" Width="64" Height="18" DataField="Ost_17.06.15 14:59" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo23" Left="654" Top="0" Width="64" Height="18" DataField="Ost_17.06.15 14:59" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo25" Left="718" Top="0" Width="64" Height="18" DataField="Ost_24.06.15 14:02" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo26" Left="718" Top="0" Width="64" Height="18" DataField="Ost_24.06.15 14:02" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo28" Left="782" Top="0" Width="64" Height="18" DataField="Ost_19.08.15 14:05" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo29" Left="782" Top="0" Width="64" Height="18" DataField="Ost_19.08.15 14:05" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo31" Left="846" Top="0" Width="64" Height="18" DataField="Ost_16.10.15 16:53" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo32" Left="846" Top="0" Width="64" Height="18" DataField="Ost_16.10.15 16:53" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo34" Left="910" Top="0" Width="64" Height="18" DataField="Ost_05.11.15 13:55" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo35" Left="910" Top="0" Width="64" Height="18" DataField="Ost_05.11.15 13:55" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo37" Left="974" Top="0" Width="64" Height="18" DataField="Ost_11.12.15 17:02" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo38" Left="974" Top="0" Width="64" Height="18" DataField="Ost_11.12.15 17:02" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo40" Left="1038" Top="0" Width="64" Height="18" DataField="Ost_15.01.16 15:56" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+      <TfrxMemoView Name="Memo41" Left="1038" Top="0" Width="64" Height="18" DataField="Ost_15.01.16 15:56" DataSet="fr3Db" DataSetName="fr3Db" Frame.Typ="15" HAlign="haRight" Text=""/>
+    </TfrxMasterData>
+    <TfrxReportSummary Name="ReportSummary1" Height="20" Left="0" Top="236" Width="0"/>
+  </TfrxReportPage>
+</TfrxReport>

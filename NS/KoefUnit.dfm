@@ -1,0 +1,239 @@
+object frmKoef: TfrmKoef
+  Left = 295
+  Top = 289
+  Width = 341
+  Height = 324
+  Caption = #1042#1074#1077#1076#1080#1090#1077' '#1082#1086#1101#1092#1080#1094#1080#1077#1085#1090
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poDesktopCenter
+  OnClose = FormClose
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel3: TPanel
+    Left = 0
+    Top = 41
+    Width = 333
+    Height = 256
+    Align = alClient
+    BevelInner = bvLowered
+    Color = 12704725
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 2
+      Top = 2
+      Width = 329
+      Height = 39
+      Align = alTop
+      Alignment = taCenter
+      Caption = 
+        #1042#1074#1077#1076#1080#1090#1077' '#1082#1086#1101#1092#1080#1094#1080#1077#1085#1090' '#1087#1088#1080#1088#1086#1089#1090#1072' '#1087#1086' '#1082#1072#1078#1076#1086#1084#1091' '#1073#1088#1077#1085#1076#1091'.'#13#10#1050#1086#1083#1080#1095#1077#1089#1090#1074#1086' '#1074' '#1089#1086#1079 +
+        #1076#1072#1085#1086#1084' '#1087#1083#1072#1085#1077' '#1073#1091#1076#1077#1090' '#1088#1086#1089#1097#1080#1090#1072#1085#1086' '#1087#1086' '#1092#1086#1088#1084#1091#1083#1077#13#10'('#1053#1086#1074#1050#1086#1083'='#1057#1090#1050#1086#1083'*'#1050#1086#1101#1092') '#1080' '#1086#1082 +
+        #1088#1091#1075#1083#1077#1085#1086' '#1076#1086' '#1073#1086#1083#1100#1096#1077#1075#1086' '#1094#1077#1083#1086#1075#1086
+    end
+    object DBGridEh1: TDBGridEh
+      Left = 2
+      Top = 41
+      Width = 329
+      Height = 176
+      Align = alTop
+      Ctl3D = False
+      DataSource = DataSource1
+      Flat = True
+      FooterColor = clWindow
+      FooterFont.Charset = DEFAULT_CHARSET
+      FooterFont.Color = clWindowText
+      FooterFont.Height = -11
+      FooterFont.Name = 'MS Sans Serif'
+      FooterFont.Style = []
+      ParentCtl3D = False
+      TabOrder = 0
+      TitleFont.Charset = DEFAULT_CHARSET
+      TitleFont.Color = clWindowText
+      TitleFont.Height = -11
+      TitleFont.Name = 'MS Sans Serif'
+      TitleFont.Style = []
+      Columns = <
+        item
+          EditButtons = <>
+          FieldName = 'CompanyNo'
+          Footers = <>
+          ReadOnly = True
+        end
+        item
+          EditButtons = <>
+          FieldName = 'CompanyName'
+          Footers = <>
+          ReadOnly = True
+        end
+        item
+          EditButtons = <>
+          FieldName = 'Koef'
+          Footers = <>
+        end>
+    end
+    object BitBtn1: TBitBtn
+      Left = 96
+      Top = 224
+      Width = 113
+      Height = 25
+      Hint = #1055#1088#1080#1085#1103#1090#1100
+      Caption = #1055#1088#1080#1085#1103#1090#1100
+      ModalResult = 1
+      TabOrder = 1
+      Glyph.Data = {
+        42020000424D4202000000000000420000002800000010000000100000000100
+        1000030000000002000000000000000000000000000000000000007C0000E003
+        00001F0000001F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C000000000000000000001F7C1F7C1F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C1F7C0000CF06EF0610073007310700001F7C1F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C00008E0A8E0AAE06CF06CF06310700001F7C1F7C
+        1F7C1F7C1F7C1F7C1F7C00006D0A8E0AAE06CE06CF06EF06F006310700001F7C
+        1F7C1F7C1F7C1F7C00004C0A8E0AAE0AAE06AE06EF06F0061007310700001F7C
+        1F7C1F7C1F7C00002C0A8D0A8E0AAE068D0A0000AE0610071007310731070000
+        1F7C1F7C1F7C1F7C00002C0AAE064C0A00001F7C0000CF063007510310070000
+        1F7C1F7C1F7C1F7C1F7C00002C0A00001F7C1F7C0000AE063107510372033007
+        00001F7C1F7C1F7C1F7C1F7C00001F7C1F7C1F7C1F7C0000CE06520372031007
+        00001F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C0000AE0A720392039303
+        300700001F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C0000AE069203B303
+        100700001F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C0000AE06B303B303
+        F006100700001F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C0000AE06CF06
+        000000001F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C00000000
+        1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C1F7C
+        1F7C1F7C1F7C}
+    end
+    object BitBtn2: TBitBtn
+      Left = 216
+      Top = 224
+      Width = 113
+      Height = 25
+      Hint = #1054#1090#1082#1083#1086#1085#1080#1090#1100
+      Caption = #1054#1090#1082#1083#1086#1085#1080#1090#1100
+      ModalResult = 2
+      TabOrder = 2
+      Glyph.Data = {
+        42020000424D4202000000000000420000002800000010000000100000000100
+        1000030000000002000000000000000000000000000000000000007C0000E003
+        00001F0000001F7C1F7C0000000000001F7C1F7C1F7C1F7C000000001F7C1F7C
+        1F7C1F7C1F7C1F7C00006364015C015C00001F7C1F7C0000005C005C00001F7C
+        1F7C1F7C1F7C1F7C0000E76C6B7D297500001F7C000042608D7DAD7D85680000
+        1F7C1F7C1F7C1F7C00002A758C7DAD7D0871000042606B79AD7DAD7DE76C0000
+        1F7C1F7C1F7C1F7C0000E76C6B796B798D7D08716B798C7D8D7D6B7D64640000
+        1F7C1F7C1F7C1F7C1F7C0000E76C4A754A796C7D8C7D4A798C7D297564640000
+        1F7C1F7C1F7C1F7C1F7C1F7C0000E76C2A754A754A798C7D2975646400001F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C1F7C000029750871297529752975646400001F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C1F7C00000871E76C087108712975087100001F7C
+        1F7C1F7C1F7C1F7C1F7C1F7C1F7C00002A75A568E66CE76C0871087163640000
+        1F7C1F7C1F7C1F7C1F7C1F7C0000C66CC66CA568C66CC66CC66CE77008714260
+        00001F7C1F7C1F7C1F7C1F7C0000C66CC66C846485682A750871C66CE66CE66C
+        426000001F7C1F7C1F7C00004A75E76C6364C66CE7700000A568E770C66C0871
+        426000001F7C1F7C1F7C00002A75087108710871C66C000000008464E76CE770
+        A56800001F7C1F7C1F7C1F7C00002A752975297500001F7C1F7C000000000000
+        00001F7C1F7C1F7C1F7C1F7C1F7C0000000000001F7C1F7C1F7C1F7C1F7C1F7C
+        1F7C1F7C1F7C}
+    end
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 333
+    Height = 41
+    Align = alTop
+    BevelInner = bvLowered
+    Color = 12704725
+    Ctl3D = False
+    ParentCtl3D = False
+    TabOrder = 1
+    object Label2: TLabel
+      Left = 96
+      Top = 2
+      Width = 140
+      Height = 13
+      Caption = #1042#1074#1077#1076#1080#1090#1077' '#1076#1072#1090#1091' '#1085#1086#1074#1099#1093' '#1087#1083#1072#1085#1086#1074
+    end
+    object MBox: TComboBox
+      Left = 39
+      Top = 16
+      Width = 145
+      Height = 21
+      BevelKind = bkFlat
+      BevelOuter = bvRaised
+      Style = csDropDownList
+      Ctl3D = True
+      DropDownCount = 12
+      ItemHeight = 13
+      ParentCtl3D = False
+      TabOrder = 0
+      Items.Strings = (
+        #1071#1085#1074#1072#1088#1100
+        #1060#1077#1074#1088#1072#1083#1100
+        #1052#1072#1088#1090
+        #1040#1087#1088#1077#1083#1100
+        #1052#1072#1081
+        #1048#1102#1085#1100
+        #1048#1102#1083#1100
+        #1040#1074#1075#1091#1089#1090
+        #1057#1077#1085#1090#1103#1073#1088#1100
+        #1054#1082#1090#1103#1073#1088#1100
+        #1053#1086#1103#1073#1088#1100
+        #1044#1077#1082#1072#1073#1088#1100)
+    end
+    object YEdit: TRxSpinEdit
+      Left = 204
+      Top = 16
+      Width = 65
+      Height = 19
+      MaxValue = 2026.000000000000000000
+      MinValue = 2004.000000000000000000
+      Value = 2005.000000000000000000
+      TabOrder = 1
+    end
+  end
+  object RxMemoryData1: TRxMemoryData
+    Active = True
+    FieldDefs = <
+      item
+        Name = 'CompanyNo'
+        DataType = ftInteger
+      end
+      item
+        Name = 'CompanyName'
+        DataType = ftString
+        Size = 40
+      end
+      item
+        Name = 'Koef'
+        DataType = ftCurrency
+      end>
+    Left = 144
+    Top = 64
+    object RxMemoryData1CompanyNo: TIntegerField
+      DisplayLabel = #1050#1086#1076
+      DisplayWidth = 5
+      FieldName = 'CompanyNo'
+    end
+    object RxMemoryData1CompanyName: TStringField
+      DisplayLabel = #1053#1072#1080#1084#1077#1085#1086#1074#1072#1085#1080#1077
+      DisplayWidth = 31
+      FieldName = 'CompanyName'
+      Size = 40
+    end
+    object RxMemoryData1Koef: TCurrencyField
+      DisplayLabel = #1050#1086#1101#1092#1080#1094#1080#1077#1085#1090
+      DisplayWidth = 10
+      FieldName = 'Koef'
+      DisplayFormat = ',0.00'
+    end
+  end
+  object DataSource1: TDataSource
+    DataSet = RxMemoryData1
+    Left = 72
+    Top = 88
+  end
+end
